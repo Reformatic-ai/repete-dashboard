@@ -18,13 +18,25 @@ a{color:#2463eb;text-decoration:none}a:hover{text-decoration:underline}
 .buy{background:#d9f0e0}.close{background:#fdeec8}
 </style></head><body>
 <div class=wrap>
-<h1>trade journal <span class=small>[PAPER] — generated 2026-11-30 14:35 UTC</span></h1>
+<h1>trade journal <span class=small>[PAPER] — generated 2026-11-30 20:45 UTC</span></h1>
 <p class=small>Every trade this bot makes, explained: the opportunity, the
 strategy's logic, the AI judge's view, and the risk plan. Paper trading —
 nothing here is financial advice.
 <a href="index.html">← dashboard</a> ·
 <a href="blog.html">blog</a></p>
-<article id="c71dc97b"><h2>CLOSE XLE — ma_crossover <span class="badge close">close</span></h2><div class=meta>2026-11-27 14:35 UTC · trade c71dc97b</div><div class=body>**Paper Trade Log: XLE Short (Close)**
+<article id="6e326517"><h2>BUY MDT — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-11-30 20:45 UTC · trade 6e326517</div><div class=body>**Note: This is a paper trading simulation. All trades, risks, and profits are hypothetical.**
+
+### The Opportunity
+The deterministic strategy identified a mean-reversion setup in Medtronic (MDT) based on a specific technical divergence. The signal triggered because the 2-day Relative Strength Index (RSI2) dropped to 4.9, well below the 10-point threshold, indicating extreme short-term selling pressure. Crucially, this dip occurred while the price of $95.38 remained significantly above the 200-day Simple Moving Average (SMA200) of $87.34. This configuration defines an &quot;oversold dip in an uptrend,&quot; suggesting that the recent price action is a temporary deviation from a robust long-term trend rather than a fundamental break.
+
+### Strategy Logic and Failure Modes
+The logic behind trading this setup is that equity markets generally exhibit mean-reverting behavior in the short term, provided the long-term trend remains intact. The SMA200 acts as the trend filter, ensuring we are buying strength rather than catching a falling knife. However, the known failure mode for this class of trade is regime mismatch. When the broader market (SPY) is in a downtrend, individual &quot;uptrends&quot; are often fragile. Historical data in the book shows that similar mean-reversion buys in a down/high regime have produced significant losses, such as CRM (-6.2%) and AMD (-8.7%). The primary risk is that the &quot;oversold&quot; condition is actually the start of a deeper correction driven by macroeconomic headwinds, not a temporary shakeout.
+
+### The Judge&#x27;s View
+The AI risk-review issued a &quot;downsize&quot; verdict with a confidence score of only 0.45, reflecting low conviction. The judge highlighted a critical conflict: while MDT is a defensive healthcare name with a clean technical setup, the broader market regime is &quot;down/high&quot; (SPY below its SMA200 with 32% volatility). The judge noted that identical signals in this specific environment have historically failed. To mitigate this, the judge applied a 0.3 size scale, reducing the standard position size to a minimal test of the hypothesis. The rationale was to avoid a full veto only because MDT’s low-beta nature and the book’s low gross exposure (28%) allow for a controlled experiment without jeopardizing capital.
+
+### Risk Plan
+The order was executed for 31 shares at an entry price of $95.375. The risk management plan is strictly defined by an ATR-based stop loss placed at $90.49. This stop represents approximately a 5.1% drawdown from entry, positioned below the recent swing low to account for normal daily volatility. There is no take-profit target; the strategy relies on the RSI recovering to neutral levels to trigger an exit. The trade is proven wrong if MDT closes below $90.49, confirming that the uptrend filter is insufficient to protect against the current bearish market regime. This entry is a small, isolated test of whether defensive mean-reversion can succeed in a down market, and it carries the inherent uncertainty that no amount of sizing can eliminate.</div></article><article id="c71dc97b"><h2>CLOSE XLE — ma_crossover <span class="badge close">close</span></h2><div class=meta>2026-11-27 14:35 UTC · trade c71dc97b</div><div class=body>**Paper Trade Log: XLE Short (Close)**
 
 **Status:** Closed
 **Instrument:** XLE (Energy Select Sector SPDR Fund)
