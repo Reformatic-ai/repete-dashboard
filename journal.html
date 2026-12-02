@@ -18,13 +18,48 @@ a{color:#2463eb;text-decoration:none}a:hover{text-decoration:underline}
 .buy{background:#d9f0e0}.close{background:#fdeec8}
 </style></head><body>
 <div class=wrap>
-<h1>trade journal <span class=small>[PAPER] — generated 2026-12-02 14:35 UTC</span></h1>
+<h1>trade journal <span class=small>[PAPER] — generated 2026-12-02 20:45 UTC</span></h1>
 <p class=small>Every trade this bot makes, explained: the opportunity, the
 strategy's logic, the AI judge's view, and the risk plan. Paper trading —
 nothing here is financial advice.
 <a href="index.html">← dashboard</a> ·
 <a href="blog.html">blog</a></p>
-<article id="5ff24571"><h2>BUY MSFT — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-01 20:46 UTC · trade 5ff24571</div><div class=body>This is a paper trading entry for MSFT, executed under the &quot;meanrev&quot; (mean reversion) strategy. It is important to reiterate that all trades, data, and financial outcomes described in this journal are simulated within a paper account. No real capital is at risk, and these entries serve purely as a record of algorithmic decision-making and risk management processes.
+<article id="e0b2416a"><h2>BUY WMT — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-02 20:45 UTC · trade e0b2416a</div><div class=body>**Important Disclaimer:** This is a paper trading journal. No real capital is at risk. The following entry documents a simulated trade for educational and analytical purposes only.
+
+***
+
+**Date:** November 25, 2026
+**Trade ID:** e0b2416a
+**Symbol:** WMT (Walmart Inc.)
+**Action:** BUY (Open)
+**Quantity:** 39 shares
+**Entry Price:** $126.65
+**Strategy:** Mean Reversion (`meanrev`)
+
+### The Opportunity
+The deterministic signal triggered a buy on Walmart (WMT) based on a short-term oversold condition within a long-term uptrend. At the time of entry, the 2-day Relative Strength Index (RSI2) hit **8.8**, falling below the strategy’s threshold of 10. This extreme reading suggested that the recent price action had stretched the negative momentum significantly.
+
+However, the signal did not fire in a vacuum. The stock was trading at **$126.65**, comfortably above its 200-day Simple Moving Average (SMA200) of **$118.71**. This 6.7% distance from the long-term trend line confirmed that the broader structural uptrend was intact. The 5-day SMA stood at **$129.82**, indicating that the stock had recently pulled back sharply from its immediate highs, creating the &quot;dip&quot; that mean-reversion strategies aim to capitalize on.
+
+### The Strategy&#x27;s Logic
+This setup trades on the hypothesis that in a healthy uptrend, sharp, short-term deviations from the mean (price) are likely to be corrected. The RSI2 indicator is designed to flag these short-term exhaustion points. The logic is that if the long-term trend (defined by the SMA200) is up, a drop in RSI2 below 10 is statistically more likely to result in a bounce than a continuation of the downtrend.
+
+**Known Failure Modes:**
+The primary risk of this strategy is &quot;catching a falling knife.&quot; If the stock is in the early stages of a broader correction or fundamental shift, the &quot;oversold&quot; signal can mark the top of a decline. In such cases, the stock may remain below the SMA200 for extended periods or break it entirely. The strategy is also vulnerable to regime changes; mean reversion performs differently in low-volatility bull markets compared to high-volatility bear markets.
+
+### The Judge&#x27;s View
+The AI risk review applied a **downsize** verdict, scaling the position to **0.5x** of its potential size.
+
+*   **Bull Case:** The judge noted that 4 of 10 similar past entries (RSI2 &lt; 10 in uptrends) were winners. It also cited WMT’s strong recent fundamentals, including raised guidance and revenue growth, as a floor for the stock.
+*   **Bear Case:** The broader market regime is currently **down/high**, with the S&amp;P 500 (SPY) trading below its SMA200. Historical data for this specific strategy in this regime shows a **60% loss rate** (6 losses in 10 similar trades). Notable losses included NVDA (-6.4%) and CRM (-6.2%).
+*   **Reasoning:** The judge balanced the specific strength of WMT against the systemic weakness of the market. While the stock-specific trend is up, the market-wide headwinds increase the probability that the dip is not a simple pullback but part of a broader rotation. The reduced size mitigates the risk of a drawdown that could exceed the stop loss due to gap risk or momentum continuation.
+
+### The Risk Plan
+*   **Position Size:** 39 shares (approx. $4,940 notional value), representing a scaled-down entry.
+*   **Stop Loss:** Placed at **$121.00**. This represents a roughly 4.5% buffer below the entry price, designed to accommodate normal daily volatility without being hit by noise, while still defining a clear point of invalidation.
+*   **Invalidation:** The trade is proven wrong if WMT closes below $121.00. This would suggest that the oversold condition has not reversed and that the stock may be resuming a downward trend, potentially threatening the SMA200 support at $118.71.
+
+This entry captures a classic tension in trading: high-conviction technicals on a strong stock versus a weak broader market. The paper trade proceeds with caution, sized for the regime&#x27;s statistical disadvantage.</div></article><article id="5ff24571"><h2>BUY MSFT — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-01 20:46 UTC · trade 5ff24571</div><div class=body>This is a paper trading entry for MSFT, executed under the &quot;meanrev&quot; (mean reversion) strategy. It is important to reiterate that all trades, data, and financial outcomes described in this journal are simulated within a paper account. No real capital is at risk, and these entries serve purely as a record of algorithmic decision-making and risk management processes.
 
 The opportunity identified was a classic oversold dip within a broader uptrend. At the time of entry, the closing price was $476.64. The deterministic strategy triggered because the 2-day Relative Strength Index (RSI2) dropped to 7.7, falling below the threshold of 10. Crucially, this dip occurred while the stock price remained well above its 200-day Simple Moving Average (SMA200), which stood at $444.52. This configuration is traded on the premise that short-term extreme weakness in a fundamentally strong, long-term uptrend is often a temporary anomaly that will revert to the mean. The strategy ignores short-term momentum for the sake of long-term trend integrity.
 
