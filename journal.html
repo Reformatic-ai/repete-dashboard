@@ -18,13 +18,46 @@ a{color:#2463eb;text-decoration:none}a:hover{text-decoration:underline}
 .buy{background:#d9f0e0}.close{background:#fdeec8}
 </style></head><body>
 <div class=wrap>
-<h1>trade journal <span class=small>[PAPER] — generated 2026-12-04 14:35 UTC</span></h1>
+<h1>trade journal <span class=small>[PAPER] — generated 2026-12-04 20:46 UTC</span></h1>
 <p class=small>Every trade this bot makes, explained: the opportunity, the
 strategy's logic, the AI judge's view, and the risk plan. Paper trading —
 nothing here is financial advice.
 <a href="index.html">← dashboard</a> ·
 <a href="blog.html">blog</a></p>
-<article id="e0b2416a"><h2>BUY WMT — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-02 20:45 UTC · trade e0b2416a</div><div class=body>**Important Disclaimer:** This is a paper trading journal. No real capital is at risk. The following entry documents a simulated trade for educational and analytical purposes only.
+<article id="6e326517"><h2>CLOSE MDT — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-04 20:45 UTC · trade 6e326517</div><div class=body>**Paper Trade Journal: MDT Mean-Reversion Buy**
+
+**Status:** CLOSED (Loss)
+**Trade ID:** 6e326517
+**Date:** 2026-11-30
+**Asset:** MDT (Medtronic)
+**Action:** Buy (Long)
+**Entry Price:** $95.375
+**Exit Price:** $94.41
+**Shares:** 31
+**Position Value:** ~$2,956
+**P&amp;L:** -$29.92 (-1.01%)
+**Benchmark P&amp;L:** -0.70%
+**Alpha:** -0.31%
+
+### The Opportunity
+
+This was a deterministic mean-reversion setup triggered on Medtronic (MDT). At the time of the signal, MDT traded at $95.38. The strategy identified a short-term oversold condition within a long-term uptrend. Specifically, the RSI(2) indicator had collapsed to 4.9, well below the threshold of 10, suggesting extreme short-term weakness. However, the long-term trend remained intact, with the price holding comfortably above the SMA200 at $87.34. This divergence—short-term capitulation against a long-term bullish structure—is the core premise of the trade: the hypothesis was that price would revert to the mean, typically the 5-day moving average (SMA5), which stood at $96.74.
+
+### Strategy Logic and Failure Modes
+
+The &quot;oversold dip in an uptrend&quot; setup is traded on the assumption that mean reversion is faster in short timeframes than trend continuation. The strategy targets a quick recovery to the SMA5, typically within 2–7 days. However, this logic has well-known failure modes, particularly when the broader market regime is bearish. When the S&amp;P 500 (SPY) is below its SMA200, &quot;dip buying&quot; often fails because the broader risk-off environment keeps suppressing valuations longer than the short-term indicator implies. The &quot;down/high&quot; regime tag attached to this trade reflects this specific risk: the stock is in an uptrend, but the market is down, a combination where mean-reversion signals have historically underperformed.
+
+### The Judge’s View
+
+The AI risk reviewer analyzed the signal against the current market context. While acknowledging the technical validity of the RSI2 &lt; 5 signal, the reviewer noted that identical mean-reversion setups in this &quot;down/high&quot; regime had recently resulted in significant losses (e.g., AMD -8.7%, CRM -6.2%). Consequently, the reviewer issued a &quot;downsize&quot; verdict rather than a full veto. The position size was scaled down to 0.3x the standard allocation. This reduction was justified by the defensive nature of healthcare (MDT) compared to high-beta tech, and the book’s low gross exposure. The goal was to maintain a small, controlled test of the setup’s viability in this specific regime without risking meaningful capital.
+
+### Risk Plan and Outcome
+
+The risk plan placed a fixed stop-loss at $90.49, representing a 5.12% risk per share. There was no fixed take-profit target; the exit rule was defined by the strategy itself: exit when the price closes above the SMA5, after 7 days, or if the stop is hit.
+
+The trade closed with a loss of $29.92 (-1.01%). The exit was triggered by the strategy’s sell rule, likely due to the 7-day hard cap or a failure to reclaim the SMA5 within the expected timeframe. The exit price of $94.41 was below the entry, indicating that the mean reversion did not occur as hypothesized. Notably, the broader market benchmark dropped -0.70% over the same period. Therefore, the trade underperformed the benchmark by 0.31%.
+
+This result is an n=1 data point. It does not prove that mean reversion fails in bearish regimes, but it does illustrate the drag of holding a defensive stock when the wider market is declining. The 0.3x size limit successfully capped the absolute loss, but the trade still failed to generate alpha. The key takeaway is that even &quot;safe&quot; setups can underperform if the directional bias of the broader market opposes the trade&#x27;s timing window.</div></article><article id="e0b2416a"><h2>BUY WMT — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-02 20:45 UTC · trade e0b2416a</div><div class=body>**Important Disclaimer:** This is a paper trading journal. No real capital is at risk. The following entry documents a simulated trade for educational and analytical purposes only.
 
 ***
 
