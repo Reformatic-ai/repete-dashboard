@@ -18,13 +18,38 @@ a{color:#2463eb;text-decoration:none}a:hover{text-decoration:underline}
 .buy{background:#d9f0e0}.close{background:#fdeec8}
 </style></head><body>
 <div class=wrap>
-<h1>trade journal <span class=small>[PAPER] — generated 2026-12-09 14:35 UTC</span></h1>
+<h1>trade journal <span class=small>[PAPER] — generated 2026-12-09 20:45 UTC</span></h1>
 <p class=small>Every trade this bot makes, explained: the opportunity, the
 strategy's logic, the AI judge's view, and the risk plan. Paper trading —
 nothing here is financial advice.
 <a href="index.html">← dashboard</a> ·
 <a href="blog.html">blog</a></p>
-<article id="6e326517"><h2>CLOSE MDT — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-04 20:45 UTC · trade 6e326517</div><div class=body>**Paper Trade Journal: MDT Mean-Reversion Buy**
+<article id="5ff24571"><h2>CLOSE MSFT — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-09 20:45 UTC · trade 5ff24571</div><div class=body>**Paper Trade Journal Entry: MSFT Mean Reversion**
+
+**Status:** Closed (Loss)
+**Trade ID:** 5ff24571
+**Symbol:** MSFT
+**Date:** 2026-12-01
+
+*Disclaimer: This is a paper trading log. No real capital was at risk. All data reflects simulated execution.*
+
+### The Opportunity
+The deterministic mean-reversion strategy identified a classic &quot;buy the dip&quot; setup in Microsoft (MSFT). At the time of the entry decision, MSFT closed at $476.64. The core trigger was the 2-day Relative Strength Index (RSI2) hitting 7.7, a level significantly below the threshold of 10. This extreme reading signaled a short-term oversold condition. Crucially, this dip occurred while the longer-term trend remained intact; the closing price was well above the 200-day Simple Moving Average (SMA200) of $444.52. The strategy interpreted this as a temporary deviation from the mean within a strong uptrend, offering an entry point to capture the reversion to the 5-day average (SMA5), which stood at $488.55.
+
+### Strategy Logic &amp; Failure Modes
+This strategy trades on the statistical probability that prices which move sharply away from their recent average tend to revert. The logic assumes that panic selling or short-term volatility creates mispriced entry points in fundamentally strong assets. However, this setup has known failure modes. The primary risk is that a sharp drop may not be a dip but the beginning of a sustained trend reversal. If the broader market environment is weak, the &quot;support&quot; provided by the SMA200 can fail, and the mean-reversion move can extend into a loss before recovering, often after a stop-loss has been triggered.
+
+### The Judge’s View
+The AI risk reviewer acknowledged the strong individual stock setup but flagged the broader market regime as &quot;down/high,&quot; indicating the S&amp;P 500 was below its 200-day average. Citing historical data from similar trades in this regime (noting a high loss frequency, including a recent -5.16% loss on JPM), the judge recommended a &quot;downsize&quot; action. The review scaled the position size by 0.5 (50%) due to a moderate confidence score of 0.45. The reasoning was that while the stock-specific signal was valid, the headwinds from the bearish market context increased the probability of a deeper drawdown, necessitating reduced exposure to manage tail risk.
+
+### Risk Plan and Execution
+Following the review, the bot executed a buy order for 10 shares at $476.64, resulting in a position value of $4,766.40. A fixed stop-loss was placed at $444.46, just below the SMA200, defining the maximum risk per share at $32.18 (approx. 6.75% of the entry price). There was no take-profit target; the exit condition was defined by the strategy itself: price closing back above the SMA5, or the stop being hit, or a 7-day hard cap.
+
+### Outcome
+The trade resulted in a loss of $200.00, or -4.2%. The position was exited at $456.64 due to a &quot;strategy_sell&quot; signal, which typically triggers when the price action fails to meet the reversion criteria within the expected timeframe or when the strategy&#x27;s exit logic dictates a close. Notably, the broader market (benchmark) fell by -2.51% during the same period, meaning this trade underperformed the benchmark by -1.69%.
+
+### Conclusion
+This single trade does not invalidate the mean-reversion hypothesis, but it highlights the vulnerability of short-term reversion strategies in a &quot;down/high&quot; market regime. The 0.5 size scale successfully limited the absolute loss, but the trade still failed to capitalize on the expected reversion. One trade is n=1; while the lesson suggests caution with RSI2 &lt; 10 entries in bearish regimes, more data is required to determine if this is a persistent pattern or an isolated event.</div></article><article id="6e326517"><h2>CLOSE MDT — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-04 20:45 UTC · trade 6e326517</div><div class=body>**Paper Trade Journal: MDT Mean-Reversion Buy**
 
 **Status:** CLOSED (Loss)
 **Trade ID:** 6e326517
