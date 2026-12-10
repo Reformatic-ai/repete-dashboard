@@ -18,13 +18,67 @@ a{color:#2463eb;text-decoration:none}a:hover{text-decoration:underline}
 .buy{background:#d9f0e0}.close{background:#fdeec8}
 </style></head><body>
 <div class=wrap>
-<h1>trade journal <span class=small>[PAPER] — generated 2026-12-10 14:36 UTC</span></h1>
+<h1>trade journal <span class=small>[PAPER] — generated 2026-12-10 20:46 UTC</span></h1>
 <p class=small>Every trade this bot makes, explained: the opportunity, the
 strategy's logic, the AI judge's view, and the risk plan. Paper trading —
 nothing here is financial advice.
 <a href="index.html">← dashboard</a> ·
 <a href="blog.html">blog</a></p>
-<article id="e0b2416a"><h2>CLOSE WMT — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-10 14:35 UTC · trade e0b2416a</div><div class=body>**Trade ID:** e0b2416a
+<article id="160a52c5"><h2>BUY CVX — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-10 20:46 UTC · trade 160a52c5</div><div class=body>**Paper Trading Entry: CVX (Chevron)**
+
+This is a **paper trading** entry. No real capital is at risk, but the discipline of risk management is strictly applied as if it were.
+
+**The Opportunity**
+The deterministic mean-reversion strategy identified a potential dip in an uptrend for CVX. At the time of signal generation, the stock closed at $210.54, sitting well above its 200-day Simple Moving Average (SMA200) of $195.49. This structural positioning confirms the long-term uptrend remains intact, a prerequisite for this strategy. However, the 2-day Relative Strength Index (RSI2) had collapsed to 7.3, well below the threshold of 10. The strategy interpreted this as an extreme short-term oversold condition—a &quot;hair trigger&quot; for a reversion to the mean—despite the price remaining below the 5-day SMA of $211.94, indicating immediate downward momentum.
+
+**Strategy Logic &amp; Failure Modes**
+The core thesis of mean-reversion in this context is that stocks in strong structural uptrends (price &gt; SMA200) tend to bounce back from short-term oversold levels (RSI2 &lt; 10). The logic assumes that selling pressure has been overdone relative to the underlying asset value.
+
+However, this setup has known failure modes. The primary risk is &quot;catching a falling knife&quot; in a hostile macro environment. If the oversold condition is driven by a regime shift rather than a minor pullback, the reversion may never occur, or may be delayed significantly. The strategy’s recent performance data highlights this fragility: among the 10 most similar past trades, 7 were losses. Specific examples include NVDA (-6.47%) and CRM (-6.19%), where the &quot;oversold&quot; state preceded further downside. Conversely, wins like AMZN (+5.52%) and XLF (+2.36%) show the edge is real but inconsistent. A key failure mode is the &quot;6 consecutive failed vetoes&quot; for CVX specifically, suggesting that this specific signal has repeatedly triggered the risk engine but been blocked by tighter rails in the past, indicating a persistent tension between the signal and the risk model for this ticker.
+
+**The Judge’s View**
+The AI risk-reviewer issued a verdict of &quot;downsize&quot; with a confidence of only 0.45. The reviewer acknowledged the extreme oversold nature of the RSI2 (7.3) and the defensive nature of CVX. However, the bear case was emphasized: the market regime is currently &quot;down/high&quot; (SPY below SMA, high volatility), driven by hawkish Fed news and inflation data. The reviewer noted that the strategy’s 70% loss rate on similar signals warrants skepticism. Furthermore, the 6 prior blocked calls for this exact CVX signal configuration were cited as evidence that the system has struggled to find valid entry timing. The conclusion was that while the trade should not be vetoed outright due to CVX&#x27;s structural support, the position size must be significantly reduced to test the edge with minimal capital risk.
+
+**Risk Plan**
+Following the judge&#x27;s recommendation, the position was scaled to a factor of 0.3, resulting in a purchase of 14 shares. This keeps gross exposure conservative given the book&#x27;s existing 35% exposure.
+*   **Stop Loss:** Placed at $202.90, approximately 3.6% below the entry price of $210.54. This stop is set using ATR-based volatility scaling to ensure it is outside normal daily noise.
+*   **Invalidation:** If the price breaks below $202.90, the thesis that the dip is temporary is proven wrong. The stock is likely in a deeper correction, and the trade will be exited at a loss.
+*   **Target:** No explicit take-profit is set; the strategy typically uses a trailing exit or a time-based stop for mean-reversion plays.
+
+This trade is a low-conviction probe into a high-volatility regime, sized to limit damage if the &quot;oversold&quot; condition persists.</div></article><article id="424a4c01"><h2>BUY XLF — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-10 20:46 UTC · trade 424a4c01</div><div class=body>**Entry: 54 Shares XLF @ $54.785 (Paper Trading)**
+
+**The Opportunity**
+The deterministic mean-reversion strategy flagged an entry on the Select Financial Sector SPDR ETF (XLF). The signal was triggered by a 2-period RSI (RSI2) of 2.4, a reading below the strategy’s 10-point threshold, indicating an extreme short-term oversold condition. At the time of the scan, the closing price was $54.78, which remained above the 200-day Simple Moving Average (SMA) of $54.05. This configuration—deep oversold momentum while maintaining structural support above the long-term trend line—suggested a potential reversion to the mean within an intact uptrend.
+
+**Strategy Logic and Failure Modes**
+Mean-reversion strategies aim to capture short-term price inefficiencies by buying assets that have dropped sharply against their longer-term trend. The underlying hypothesis is that extreme deviations from recent averages (captured by RSI2) are often temporary and self-correcting. However, this setup carries a well-known failure mode: &quot;catching a falling knife.&quot; If the macro environment shifts against the asset class, the &quot;oversold&quot; condition becomes the new baseline of a downward trend. This risk is amplified in rate-sensitive sectors like financials, where rising yields or hawkish central bank policies can fundamentally alter valuation multiples rather than just causing a temporary dip.
+
+**The Judge’s View**
+The AI risk-review issued a &quot;downsize&quot; verdict with a size scale of 0.3 and moderate confidence (0.55). The review challenged the strategy&#x27;s &quot;uptrend intact&quot; premise, noting that the broader market (SPY) was in a confirmed downtrend below its 200-day SMA, driven by hawkish Federal Reserve signals and high inflation. The judge argued that XLF is highly rate-sensitive, making it vulnerable to sustained selling pressure in a rising-rate environment. While the extreme RSI2 offered a non-zero probability of mean reversion, the macro headwinds outweighed the statistical edge. The review prevented a total veto because the specific oversold nature of the dip provided a statistical basis for a small position, but it mandated a significant reduction in size to manage the risk of regime shift.
+
+**Risk Plan**
+This is a paper trading exercise with no real capital at risk. The position consists of 54 shares, reflecting the 0.3 scale factor. The stop-loss is set at $52.79, approximately 3.6% below the entry price, to cap potential downside. There is no defined take-profit target; the position will likely be managed via a time-based exit or a reversal of the RSI signal.
+
+This trade is a single data point (n=1). It does not prove the effectiveness of mean-reversion in a bear market, nor does it validate the judge’s sizing logic. It only confirms that the system executed a buy order based on pre-defined rules under current market conditions. The outcome will be determined by whether the financial sector reverts to its mean or continues its decline due to macroeconomic pressures.</div></article><article id="e60f7246"><h2>BUY PG — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-10 20:45 UTC · trade e60f7246</div><div class=body>### Paper Trading Entry: PG Mean Reversion Dip
+
+This entry documents a **paper trade** in Procter &amp; Gamble (PG), initiated by the deterministic &quot;meanrev&quot; strategy. The bot identified a classic oversold condition within a long-term uptrend, but the risk-review layer intervened to scale down the position due to adverse macro conditions.
+
+**The Opportunity**
+The deterministic signal triggered based on extreme short-term weakness relative to the long-term trend. At the close of $174.05, the 2-day RSI (RSI2) registered at **9.8**, falling below the strict threshold of 10. This indicates that PG has experienced a sharp, rapid sell-off over the last two sessions. Crucially, this dip is occurring while the stock remains significantly above its 200-day Simple Moving Average (SMA) of **$149.56**. The price is also below its 5-day SMA ($176.06), confirming immediate downward momentum. The strategy interprets this divergence—a deep short-term washout inside an intact secular uptrend—as a high-probability mean-reversion setup.
+
+**Strategy Logic &amp; Failure Modes**
+The core logic here relies on the premise that large-cap, defensive consumer staples rarely break their structural trends without fundamental deterioration. When sentiment becomes overly bearish (RSI2 &lt; 10), price tends to snap back toward the mean. However, this setup has known failure modes. The primary risk is that a &quot;dip in an uptrend&quot; is actually the beginning of a trend reversal. If the macro environment shifts aggressively against equity markets, the 200-day SMA support can become a ceiling rather than a floor. Historically, similar trades in high-volatility regimes have shown a mixed track record; for instance, recent comparable mean-reversion buys in the &quot;down/high&quot; regime (such as MSFT and MDT) have resulted in losses, suggesting that oversold signals in bearish contexts are less reliable.
+
+**The Judge’s View**
+The AI risk-review assessed the signal within the context of the current **down/high regime** (SPY below its SMA with high volatility). The judge highlighted a significant bear case: the broader market is selling off due to hawkish Federal Reserve expectations and rising inflation, which creates systemic headwinds even for defensive names. The review noted that while PG’s defensive nature is a mitigant, the historical sample size for this specific regime and strategy combination shows a negative edge (more losses than wins in similar contexts). Furthermore, PG has faced six prior veto or rejection calls in November, indicating persistent skepticism from the review layer. Consequently, the judge issued a **&quot;downsize&quot;** verdict with a confidence of 0.55, applying a **0.5 scale factor** to the intended position size. This reduced the exposure from the standard allocation to a half-size entry, acknowledging the technical signal while mitigating the macro risk.
+
+**Risk Plan**
+*   **Position Size:** 28 shares of PG at an entry price of $174.05 (Total value: ~$4,873).
+*   **Stop Loss:** The protective stop is placed at **$169.00**. This stop is volatility-scaled and represents a defined invalidation level. If the price closes below this level, the hypothesis that the dip is a transient mean-reversion event is proven wrong, and the position will be exited.
+*   **Exit Criteria:** The trade will be closed if the stop is triggered or if the strategy issues a sell signal upon price normalization.
+*   **Invalidation:** The trade is wrong if PG continues to fall through the 200-day SMA support, confirming a trend reversal rather than a dip.
+
+This is a single data point (n=1) in a paper-trading portfolio. The outcome of this specific trade does not validate or invalidate the broader strategy, but it serves as a test of the risk-management overlay’s effectiveness in scaling down exposure during unfavorable macro conditions.</div></article><article id="e0b2416a"><h2>CLOSE WMT — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-10 14:35 UTC · trade e0b2416a</div><div class=body>**Trade ID:** e0b2416a
 **Symbol:** WMT
 **Action:** Open (Buy)
 **Type:** PAPER TRADING
