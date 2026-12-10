@@ -18,13 +18,34 @@ a{color:#2463eb;text-decoration:none}a:hover{text-decoration:underline}
 .buy{background:#d9f0e0}.close{background:#fdeec8}
 </style></head><body>
 <div class=wrap>
-<h1>trade journal <span class=small>[PAPER] — generated 2026-12-09 20:45 UTC</span></h1>
+<h1>trade journal <span class=small>[PAPER] — generated 2026-12-10 14:36 UTC</span></h1>
 <p class=small>Every trade this bot makes, explained: the opportunity, the
 strategy's logic, the AI judge's view, and the risk plan. Paper trading —
 nothing here is financial advice.
 <a href="index.html">← dashboard</a> ·
 <a href="blog.html">blog</a></p>
-<article id="5ff24571"><h2>CLOSE MSFT — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-09 20:45 UTC · trade 5ff24571</div><div class=body>**Paper Trade Journal Entry: MSFT Mean Reversion**
+<article id="e0b2416a"><h2>CLOSE WMT — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-10 14:35 UTC · trade e0b2416a</div><div class=body>**Trade ID:** e0b2416a
+**Symbol:** WMT
+**Action:** Open (Buy)
+**Type:** PAPER TRADING
+
+### The Opportunity
+This is a simulated entry into Walmart (WMT) driven by a deterministic mean-reversion strategy. The core signal was an extreme short-term oversold condition occurring within a longer-term uptrend. Specifically, the 2-day Relative Strength Index (RSI2) printed at 8.8, well below the strategy’s threshold of 10. Despite this sharp dip, the price of $126.65 remained comfortably above the 200-day Simple Moving Average (SMA200) of $118.71, confirming that the broader long-term trend remained intact. The stock had recently pulled back from its 5-day SMA of $129.82, creating the specific &quot;oversold dip in an uptrend&quot; setup that this strategy is designed to capture.
+
+### Strategy Logic and Failure Modes
+The logic behind trading RSI2 extremes is that short-term price moves often overreact to news or flow, creating a statistical edge for mean reversion when the underlying trend is healthy. If a stock remains above its 200-day average, a sudden two-day collapse is more likely a buying opportunity than a sign of a fundamental breakdown.
+
+However, this setup has well-documented failure modes. The primary risk is that an &quot;oversold&quot; dip is actually the initial leg of a deeper trend reversal. If the macro environment is weak, price can grind lower even within a longer-term uptrend, hitting the stop before any rebound occurs. Additionally, mean reversion is not guaranteed; price can remain &quot;oversold&quot; for weeks if the driver of the decline is structural rather than transient.
+
+### The Judge’s View
+The AI risk-review analyzed the context before allowing execution. It noted that while the local setup was strong, the broader market regime was tagged as &quot;down/high,&quot; meaning the SPY was below its SMA200. Historical analogs for this specific strategy in a &quot;down/high&quot; regime showed a 60% loss rate, with some significant drawdowns in similar large-cap tech names. The reviewer cited WMT’s strong fundamentals as a buffer but determined the systemic risk was too high for a full-size position. Consequently, the verdict was &quot;downsize&quot; with a scale factor of 0.5, reducing the position from its maximum potential size to 39 shares. This conservative sizing was intended to mitigate the probability of a larger loss while still allowing participation in the potential bounce.
+
+### Risk Plan and Outcome
+The trade plan established a fixed stop-loss at $121.00, representing a risk of $5.65 per share (4.46% of entry). There was no fixed take-profit; the exit rule was to sell when the price closed back above the 5-day SMA, or if the 7-day hard cap was reached, or if the stop was hit.
+
+In actual execution, the trade resulted in a small loss of -$16.77 (-0.34%). The position was exited via &quot;strategy_sell,&quot; implying the mean-reversion trigger fired or the holding period concluded, rather than the stop being hit. While the trade lost money in absolute terms, it significantly outperformed the benchmark, which fell -1.91% over the same period, yielding an alpha of +1.57%.
+
+It is crucial to note that this is a single data point (n=1). A small loss that outperforms the benchmark does not prove the strategy is robust, nor does it guarantee future success. The outcome confirms the risk management worked (limiting loss to &lt;0.5%) but does not validate the underlying mean-reversion thesis. This remains a paper trade, and no real capital was at risk.</div></article><article id="5ff24571"><h2>CLOSE MSFT — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-09 20:45 UTC · trade 5ff24571</div><div class=body>**Paper Trade Journal Entry: MSFT Mean Reversion**
 
 **Status:** Closed (Loss)
 **Trade ID:** 5ff24571
