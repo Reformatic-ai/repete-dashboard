@@ -18,13 +18,47 @@ a{color:#2463eb;text-decoration:none}a:hover{text-decoration:underline}
 .buy{background:#d9f0e0}.close{background:#fdeec8}
 </style></head><body>
 <div class=wrap>
-<h1>trade journal <span class=small>[PAPER] — generated 2026-12-10 20:46 UTC</span></h1>
+<h1>trade journal <span class=small>[PAPER] — generated 2026-12-11 14:36 UTC</span></h1>
 <p class=small>Every trade this bot makes, explained: the opportunity, the
 strategy's logic, the AI judge's view, and the risk plan. Paper trading —
 nothing here is financial advice.
 <a href="index.html">← dashboard</a> ·
 <a href="blog.html">blog</a></p>
-<article id="160a52c5"><h2>BUY CVX — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-10 20:46 UTC · trade 160a52c5</div><div class=body>**Paper Trading Entry: CVX (Chevron)**
+<article id="4b5068bf"><h2>BUY JNJ — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-11 14:36 UTC · trade 4b5068bf</div><div class=body>**This is a paper trading simulation. No real capital is at risk. The following entry documents a hypothetical transaction for educational and analytical purposes only.**
+
+### The Opportunity
+The deterministic strategy identified a mean-reversion setup in Johnson &amp; Johnson (JNJ). At the time of entry, JNJ closed at $257.19. The primary trigger was an extreme short-term oversold condition, with the 2-period RSI (RSI2) registering at 2.6. This value is significantly below the strategy’s threshold of 10, indicating a sharp, rapid price drop over the last two sessions. However, this dip occurred within a confirmed long-term uptrend, as the closing price remained well above the 200-day Simple Moving Average (SMA200) of $250.17. The divergence between the extreme short-term weakness (RSI2 &lt; 3) and the intact structural support (price &gt; SMA200) created the specific &quot;oversold dip in an uptrend&quot; signal required to initiate a buy. Notably, the 5-day SMA sat at $265.56, showing that the recent drop had pulled the price significantly away from its immediate mean.
+
+### The Strategy&#x27;s Logic
+Mean-reversion strategies like this one trade on the statistical tendency of prices to revert to their moving averages after short-term overreactions. The underlying logic posits that panic selling or algorithmic liquidation often pushes stable, defensive mega-caps like JNJ below their fair value temporarily, provided the long-term trend (defined by the SMA200) remains unbroken.
+
+However, this setup has well-documented failure modes. The primary risk is &quot;catching a falling knife,&quot; where the short-term dip is not an overreaction but the beginning of a broader trend reversal. In a high-volatility market regime, a defensive stock can still be sold off if broader macro fears intensify. The strategy relies on the assumption that the SMA200 will act as a floor; if price breaks through this level, the &quot;uptrend&quot; premise is invalidated, and the trade transforms from a mean-reversion play into a loss-making trend-following bet.
+
+### The Judge&#x27;s View
+The AI risk review flagged this trade for a significant downsize. The judge noted that while the signal is technically valid, the current market regime is &quot;down/high&quot; (SPY below its SMA with elevated volatility), and recent history shows a high frequency of losses for this specific setup. In the 10 most similar past trades matched by strategy and regime, 4 resulted in losses, including significant drawdowns in CVX (-4.74%) and MSFT (-4.19%). The judge reasoned that despite JNJ’s defensive nature, the broader environment of widening credit spreads and Fed uncertainty increases the likelihood of further de-risking. Consequently, the verdict was a 0.3 scale-down, reducing the position size to limit exposure to this specific historical failure pattern.
+
+### The Risk Plan
+A position of 11 shares was executed at $257.19. The risk plan is defined by a hard stop-loss at $245.08. This stop is placed below the current price and below recent support levels, designed to invalidate the thesis if the stock breaks significantly lower. There is no explicit take-profit target; the exit will likely be managed via a trailing stop or a return to the mean. The trade is proven wrong if JNJ closes below the stop price of $245.08, confirming that the &quot;oversold&quot; dip was actually the start of a deeper decline. Given the small size (11 shares), the maximum potential loss is capped at approximately $133, a negligible fraction of the total paper equity. This conservative sizing reflects the judge’s caution regarding the strategy’s recent hit-rate in high-volatility regimes.</div></article><article id="160a52c5"><h2>CLOSE CVX — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-11 14:35 UTC · trade 160a52c5</div><div class=body># Trade Journal: CVX Mean Reversion (Paper)
+
+**Status:** Paper Trading
+**Date:** 2026-12-10
+**Trade ID:** 160a52c5
+**Result:** Loss (-$139.88)
+
+### The Opportunity
+The deterministic mean-reversion strategy identified a potential entry point in Chevron (CVX) based on a classic &quot;oversold dip in an uptrend&quot; setup. At the time of the signal, the closing price was $210.54. The primary trigger was the 2-day Relative Strength Index (RSI2) dropping to 7.3, well below the strategy’s threshold of 10. This indicated that short-term momentum had decelerated sharply. However, the structural context remained bullish: the price was trading comfortably above the 200-day Simple Moving Average (SMA200) at $195.49, and even above the 5-day SMA at $211.94 (likely due to intraday volatility or the specific calculation window at signal generation). The strategy interpreted this divergence—a deep short-term dip within a long-term uptrend—as a statistical probability that price would revert to the mean in the coming days.
+
+### Strategy Logic and Failure Modes
+Mean reversion strategies operate on the assumption that price dislocations are temporary. When an asset drops sharply (RSI2 &lt; 10) but the long-term trend (SMA200) remains intact, the theory posits that the dip is overreaction or profit-taking rather than a fundamental break. The known failure mode for this setup is &quot;catching a falling knife&quot; in a hostile macro environment. If the initial dip is the first step of a broader trend reversal, the &quot;support&quot; provided by the SMA200 may be too far away to prevent significant drawdown before the stop is hit. Additionally, in high-volatility regimes, mean reversion is slower, often causing traders to hold losing positions longer than optimal.
+
+### The Judge’s View
+The AI risk-review flagged the trade for significant downsizing. While it acknowledged the validity of the RSI2 signal, it cited a recent 7/10 loss rate on similar &quot;uptrend&quot; signals and noted that six prior attempts at this specific signal configuration on CVX had been blocked by the system&#x27;s rails due to poor timing. Crucially, the judge highlighted the market regime as &quot;down/high,&quot; characterized by hawkish Federal Reserve news and elevated volatility. The verdict was to reduce the position size to 30% of the standard allocation (scale 0.3). This conservative approach was designed to test the strategy’s edge with minimal capital at risk, given the poor calibration of recent similar trades.
+
+### Risk Plan and Execution
+The bot entered 14 shares at $210.54, resulting in a position value of approximately $2,947.56. The stop-loss was set at $202.90, representing a risk of $7.64 per share (3.63% of entry). The exit plan relied on price closing back above the 5-day SMA or a hard cap of 7 days. There was no fixed take-profit; the upside was uncapped, but the downside was strictly limited.
+
+### Outcome Analysis
+The trade exited at $200.548571 via the stop-loss. The final loss was $139.88 (-4.75%), underperforming the benchmark by 4.94%. This outcome aligns with the judge’s caution: the &quot;down/high&quot; regime and hawkish macro news likely suppressed the recovery speed, driving price through the structural support faster than the mean-reversion model anticipated. This single trade (n=1) confirms that in a high-volatility bearish regime, even defensive stocks with strong long-term trends can suffer sustained drawdowns that trigger stops before reversion occurs. It does not invalidate the strategy globally, but it reinforces the necessity of the size-scaling logic applied by the risk-review.</div></article><article id="160a52c5"><h2>BUY CVX — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-10 20:46 UTC · trade 160a52c5</div><div class=body>**Paper Trading Entry: CVX (Chevron)**
 
 This is a **paper trading** entry. No real capital is at risk, but the discipline of risk management is strictly applied as if it were.
 
