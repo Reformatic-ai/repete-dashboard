@@ -18,13 +18,83 @@ a{color:#2463eb;text-decoration:none}a:hover{text-decoration:underline}
 .buy{background:#d9f0e0}.close{background:#fdeec8}
 </style></head><body>
 <div class=wrap>
-<h1>trade journal <span class=small>[PAPER] — generated 2026-12-14 14:36 UTC</span></h1>
+<h1>trade journal <span class=small>[PAPER] — generated 2026-12-14 20:46 UTC</span></h1>
 <p class=small>Every trade this bot makes, explained: the opportunity, the
 strategy's logic, the AI judge's view, and the risk plan. Paper trading —
 nothing here is financial advice.
 <a href="index.html">← dashboard</a> ·
 <a href="blog.html">blog</a></p>
-<article id="4b5068bf"><h2>BUY JNJ — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-11 14:36 UTC · trade 4b5068bf</div><div class=body>**This is a paper trading simulation. No real capital is at risk. The following entry documents a hypothetical transaction for educational and analytical purposes only.**
+<article id="7b0deb7d"><h2>BUY HD — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-14 20:46 UTC · trade 7b0deb7d</div><div class=body>**PAPER TRADING JOURNAL**
+**Date:** Current Session
+**Trade:** HD (Home Depot) | **Action:** BUY | **Size:** 8 Shares | **Entry:** $340.85
+**Regime:** Down/High Volatility
+
+**The Opportunity**
+The deterministic mean-reversion strategy identified a classic &quot;oversold dip in an uptrend&quot; setup for HD. The 2-day RSI (RSI2) compressed to 9.8, falling below the strategy&#x27;s threshold of 10. This signal is only valid because the long-term trend remains intact: HD’s closing price of $340.85 sits comfortably above the 200-day Simple Moving Average (SMA200) of $324.84. While the 5-day SMA of $346.21 indicates short-term downward momentum, the gap between the current price and the SMA200 suggests the primary trend has not yet broken. The strategy viewed this not as a capitulation, but as a temporary deviation from the mean within a healthy long-term structure.
+
+**Strategy Logic &amp; Failure Modes**
+This strategy attempts to capture the statistical probability that prices revert to their long-term average after extreme short-term selling. The core logic relies on the SMA200 acting as a structural floor. However, the known failure mode is precisely the current market context: when the broader market regime is &quot;Down/High,&quot; individual stocks can break through their SMA200 support during market-wide sell-offs. In such environments, an RSI2 &lt; 10 can mark the beginning of a sustained decline rather than a snap-back. Historical data for this specific signal in &quot;Down/High&quot; regimes is sobering; six of the last ten similar trades resulted in losses. The strategy trades this setup despite the negative conditional expectation because it relies on the individual stock&#x27;s strength relative to the index, a bet that can easily be wrong if correlation increases during stress.
+
+**The Judge’s View**
+The AI risk-review assessed the signal with low confidence (0.45). While it acknowledged the bull case—specifically that HD had successfully completed this same setup previously for a +2.34% gain—it heavily weighted the bear case. The reviewer noted that SPY is trading below its SMA200 with elevated volatility (28%), a condition historically associated with a 60% loss rate for these dip-buying trades. The judge cited the &quot;downsize&quot; verdict, scaling the position to 30% of the standard size. The reasoning was that while the individual technicals were clean, the macro headwind posed a systemic risk that warranted minimizing exposure rather than vetoing the trade entirely. The reviewer also noted recent analyst price target cuts (Longbow, Evercore, UBS) as factors that may be driving the initial drop, reinforcing the need for caution.
+
+**Risk Plan**
+This is a paper trade; no real capital is at risk, but the risk management is executed with the same discipline as live trading.
+*   **Position Size:** 8 shares, valued at approximately $2,727. This represents a small fraction of the $98,817 total equity, reflecting the judge&#x27;s 0.3 scale factor.
+*   **Stop Loss:** The stop is placed at $325.21. This level is derived from ATR-based volatility calculations and sits just below the SMA200 ($324.84). A close below this level invalidates the &quot;uptrend intact&quot; thesis, confirming that the dip was actually a trend reversal.
+*   **Take Profit:** No fixed take-profit price is set; the strategy will hold until a sell signal (RSI2 normalization or trend break) is triggered.
+*   **Invalidation:** The trade is proven wrong if HD closes below $325.21. Given the &quot;Down/High&quot; regime, the probability of hitting this stop is non-trivial. This entry is an attempt to harvest a small mean-reversion bounce with a capped downside, accepting that the current market environment favors the bears.</div></article><article id="3c16d5b5"><h2>CLOSE LLY — ma_crossover <span class="badge close">close</span></h2><div class=meta>2026-12-14 20:46 UTC · trade 3c16d5b5</div><div class=body>### Trade Journal Entry: LLY Short-Cover / Long Initiation
+
+**Status:** Paper Trading (Simulation)
+**Trade ID:** 3c16d5b5
+**Symbol:** LLY
+**Action:** Buy (Long)
+**Entry Price:** $1,154.76
+**Exit Price:** $1,365.28
+**P&amp;L:** +$631.56 (+18.23%)
+
+#### The Opportunity: Deterministic Signal Analysis
+
+The automated strategy identified a momentum reversal setup in Eli Lilly (LLY). The trigger was a specific technical alignment: the 10-day Simple Moving Average (SMA) at $1,168.55 crossed above the 30-day SMA at $1,168.11. Although the price closed at $1,154.76—technically below both averages—the crossover event signaled that short-term momentum was decoupling from the longer-term trend, suggesting an upward inflection point.
+
+It is critical to note a discrepancy in the data presentation versus the execution. The strategy logged a &quot;sell&quot; action in its internal logic for the crossover event, but the executed order was a **buy** of 3 shares. This indicates the strategy interprets the SMA10 &gt; SMA30 crossover as a &quot;long&quot; signal in this context, or the journal log reflects the exit condition of a previous short position being covered and a new long being initiated. Given the positive P&amp;L, the bot effectively held a long position from $1,154.76 to $1,365.28. The magnitude of the crossover was minimal (a spread of only $0.44, or 0.04% of price), indicating a tight consolidation break rather than a violent breakout.
+
+#### Strategy Logic and Failure Modes
+
+Moving average crossovers are classic trend-following tools. The logic posits that when a faster average (SMA10) moves above a slower average (SMA30), it confirms that recent buying pressure is sufficient to lift the short-term mean, often preceding a sustained trend. This setup is traded to capture directional drift rather than mean reversion.
+
+Known failure modes include:
+1.  **Whipsaws in Range-Bound Markets:** In sideways regimes, averages oscillate, causing frequent false signals.
+2.  **Lag:** By the time the SMA10 crosses the SMA30, a significant portion of the initial price move has already occurred, potentially compressing the risk-reward ratio.
+3.  **Low Signal Magnitude:** A crossover with a negligible gap between averages (as seen here) often lacks the &quot;conviction&quot; of a wide-gapping crossover, making it more susceptible to immediate reversal if momentum stalls.
+
+#### The Judge&#x27;s View: AI Risk Review
+
+The LLM risk reviewer (Qwen3.8-27b) assessed the setup with a confidence score of 0.58. It acknowledged strong fundamental catalysts for LLY (Phase 3 clinical data) but flagged a critical technical weakness: the identical crossover signal had yielded zero return in the two most similar historical instances (GS, META).
+
+The reviewer’s verdict was **Downsize (0.5 scale)**. The reasoning was nuanced: while prior vetoes on LLY by the AI were incorrect (missing valid trends), the specific technical trigger here was weak. The reviewer avoided a full veto to avoid missing a trend but reduced position size to mitigate the risk of a &quot;stalled&quot; momentum signal. This decision shaped the position size to 3 shares, a conservative allocation relative to the account equity.
+
+#### Risk Plan and Execution
+
+*   **Entry:** $1,154.76
+*   **Position Size:** 3 shares ($3,464.28 total value)
+*   **Stop Loss:** $1,090.94 (Fixed, -5.53% risk per share)
+*   **Take Profit:** None (Open-ended)
+*   **Invalidation:** Price closing below the stop loss.
+
+The plan was to hold the position until the SMA10 crossed back below the SMA30 or the stop was hit. There was no trailing stop or fixed target; the exit was dictated purely by the strategy’s reversal logic.
+
+#### Outcome and Lesson
+
+The trade resulted in a **Win** with a P&amp;L of +18.23%. The exit reason was `strategy_sell`, indicating the SMA10 eventually crossed back below the SMA30, or the trend filter triggered an exit at $1,365.28.
+
+**What this proves:**
+The hypothesis that low-magnitude crossovers (&lt;0.1% spread) in an &quot;up/low&quot; regime can yield &gt;15% returns for LLY is supported by this single instance. The position significantly outperformed the benchmark (Alpha: +26.59% vs. Benchmark -8.36%).
+
+**What this does not prove:**
+This is **n=1**. One successful trade does not validate the efficacy of low-spread crossovers as a general strategy. It may simply reflect that LLY had a strong underlying trend regardless of the weak technical trigger. The success may be attributable to the fundamental news flow (clinical data) rather than the SMA cross itself. Further observation is required to determine if this pattern is repeatable or a statistical outlier.
+
+*Note: This is a paper trading simulation. No real capital was at risk.*</div></article><article id="4b5068bf"><h2>BUY JNJ — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-11 14:36 UTC · trade 4b5068bf</div><div class=body>**This is a paper trading simulation. No real capital is at risk. The following entry documents a hypothetical transaction for educational and analytical purposes only.**
 
 ### The Opportunity
 The deterministic strategy identified a mean-reversion setup in Johnson &amp; Johnson (JNJ). At the time of entry, JNJ closed at $257.19. The primary trigger was an extreme short-term oversold condition, with the 2-period RSI (RSI2) registering at 2.6. This value is significantly below the strategy’s threshold of 10, indicating a sharp, rapid price drop over the last two sessions. However, this dip occurred within a confirmed long-term uptrend, as the closing price remained well above the 200-day Simple Moving Average (SMA200) of $250.17. The divergence between the extreme short-term weakness (RSI2 &lt; 3) and the intact structural support (price &gt; SMA200) created the specific &quot;oversold dip in an uptrend&quot; signal required to initiate a buy. Notably, the 5-day SMA sat at $265.56, showing that the recent drop had pulled the price significantly away from its immediate mean.
