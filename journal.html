@@ -18,13 +18,51 @@ a{color:#2463eb;text-decoration:none}a:hover{text-decoration:underline}
 .buy{background:#d9f0e0}.close{background:#fdeec8}
 </style></head><body>
 <div class=wrap>
-<h1>trade journal <span class=small>[PAPER] — generated 2026-12-15 14:35 UTC</span></h1>
+<h1>trade journal <span class=small>[PAPER] — generated 2026-12-15 20:46 UTC</span></h1>
 <p class=small>Every trade this bot makes, explained: the opportunity, the
 strategy's logic, the AI judge's view, and the risk plan. Paper trading —
 nothing here is financial advice.
 <a href="index.html">← dashboard</a> ·
 <a href="blog.html">blog</a></p>
-<article id="7b0deb7d"><h2>BUY HD — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-14 20:46 UTC · trade 7b0deb7d</div><div class=body>**PAPER TRADING JOURNAL**
+<article id="f0868462"><h2>BUY WMT — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-15 20:46 UTC · trade f0868462</div><div class=body>### The Opportunity
+
+This is a **paper trading** entry. The deterministic mean-reversion strategy triggered a long signal on Walmart (WMT) at $120.915 for 40 shares. The trigger condition was a two-period RSI (RSI2) of 0.9, which is below the strategy&#x27;s threshold of 10, indicating a sharp short-term sell-off. The strategy requires the broader trend to be intact, which is technically true here as WMT’s close of $120.92 remains above its 200-day Simple Moving Average (SMA200) of $118.47. However, the immediate price action is clearly weak; the stock is trading below its 5-day SMA of $123.60, suggesting the recent dip has been aggressive enough to suppress the short-term oscillator to near-zero levels.
+
+### Strategy Logic and Failure Modes
+
+The core thesis of buying deep oversold conditions in an uptrend is that volatility often spikes beyond fundamental justification before mean-reverting. Historically, this setup can capture bounces from panic selling. However, the known failure mode is &quot;catching a falling knife.&quot; When the broader market is in a downtrend, a stock&#x27;s uptrend is fragile. If the 200-day SMA is broken, the &quot;oversold&quot; signal is no longer a dip to buy but a confirmation of a new downtrend. In the current &quot;down/high&quot; regime, with SPY significantly below its own 200-day average and volatility elevated at 27%, the primary risk is that WMT’s long-term support at $118.47 will fail, turning a tactical bounce into a deeper structural decline. The strategy’s base rate for these specific signals in a down regime is modest, with a win/loss record of 4 to 5 in similar recent trades, and the losing trades have occasionally resulted in deep drawdowns.
+
+### The Judge’s View
+
+The AI risk review issued a **downsize** verdict with a scale of 0.5 and a confidence level of only 0.45. The judge acknowledged the defensive nature of the consumer staples sector and WMT’s recent fundamental news, such as raised guidance and digital growth. However, it heavily weighted the bear case: the strategy’s poor base rate in this specific regime and the fragility of WMT’s uptrend given that the broader market is in a &quot;down&quot; state. The review noted that the &quot;uptrend&quot; label is potentially an illusion if the market continues to retreat on sticky inflation fears. The decision to halve the position size reflects a lack of conviction; the judge viewed the trade as a low-probability bounce rather than a high-conviction recovery.
+
+### The Risk Plan
+
+The position is limited to 40 shares, roughly half of the standard size, to account for the low confidence and regime risk. The stop-loss is set at $115.82. This level was likely derived from ATR (Average True Range) calculations to ensure the stop is outside of normal daily noise but close enough to limit capital damage if the uptrend breaks. If the price closes below the SMA200 at $118.47 and fails to reclaim it, the trade thesis is invalid. The stop at $115.82 provides a buffer for minor volatility but will be triggered if the structural support at the 200-day average gives way. There is no take-profit price set, meaning the trade will be managed via the strategy&#x27;s exit signals or the stop-loss. This entry acknowledges that while the indicators suggest an oversold condition, the macro environment makes the setup unreliable, necessitating strict size control.</div></article><article id="7ac22299"><h2>CLOSE AAPL — tsmom <span class="badge close">close</span></h2><div class=meta>2026-12-15 20:46 UTC · trade 7ac22299</div><div class=body>**Trade Entry: AAPL | tsmom | Paper Trading**
+
+*Note: This is a paper trading simulation. No real capital was at risk.*
+
+**The Opportunity**
+The deterministic strategy identified a long setup in AAPL based on established trend strength. At the time of entry, the price closed at $306.54. The core signal was a 63-bar momentum reading of +13.1%, indicating a significant price appreciation over roughly three months. Crucially, this momentum occurred while the price remained well above the 200-day Simple Moving Average (SMA200) of $277.65. The spread between the current price and the long-term mean was approximately 10.4%. In the &quot;up/low&quot; regime, this configuration suggests an asset in a healthy, sustained uptrend rather than a short-term spike. The strategy logic dictates that when momentum is positive and price is above the major moving average, the path of least resistance is upward.
+
+**Strategy Logic and Failure Modes**
+Time-series momentum (tsmom) bets on the continuation of existing trends. The hypothesis is that assets with strong recent performance will continue to outperform. This setup was traded because the trend was &quot;intact.&quot; However, a known failure mode for momentum strategies is buying at the top of an extended move. When momentum readings are high, the asset may be overbought, leading to mean-reversion losses. The strategy accepts this risk by relying on tight risk management to cut losses if the trend reverses, but it is vulnerable to sharp corrections after extended rallies.
+
+**The Judge’s View**
+The AI risk-review approved the trade but recommended a &quot;downsize&quot; with a scale factor of 0.5. The judge noted a &quot;yellow flag&quot; in the historical sample: previous winning momentum trades had lower momentum readings (0.7%–3.1%), while losses clustered at higher, more extended levels (5%–35%). AAPL’s 13.1% momentum fell squarely into the higher-risk range associated with past losses (specifically citing JNJ, CAT, and LLY). The judge acknowledged the sample size was tiny (n=5) and not definitive proof, but the pattern suggested limiting exposure to mitigate the risk of buying an extended top. Consequently, the position was sized at half the standard allocation.
+
+**Risk Plan and Execution**
+The entry was executed at $306.535 for 12 shares (approx. $3,678 position value).
+*   **Stop Loss:** Placed at $286.73, which is a 6.46% risk from entry.
+*   **Trailing Stop:** The stop was set to ratchet up to the high-water mark minus 3.0 times the Average True Range (ATR), never moving down.
+*   **Invalidation:** The trade would be closed if price closed below the stop, if 63-bar momentum turned negative, or if price closed below the SMA200.
+*   **Target:** No fixed take-profit. The trade was intended to ride the trend until the exit rules triggered.
+
+**Outcome Analysis**
+The trade resulted in a **win**. AAPL exited at $329.39 via a strategy sell signal, generating a PnL of **$274.26 (+7.46%)**. This outperformed the benchmark by 14.54%.
+
+**What This Proves (and Doesn’t)**
+This single trade validates the judgment to enter despite the &quot;high momentum&quot; warning, as the trend continued. However, this is n=1. It does not prove that high-momentum entries are generally safe, nor does it prove the strategy works in all up/low regimes. The success here may be due to AAPL’s specific sector strength or timing. The 0.5 size scale protected capital if the trade had been a loss, but in this instance, it also limited the absolute profit compared to a full-size position. The key takeaway is that the stop-loss and trailing mechanism correctly captured a significant portion of the trend before the strategy signal reversed.</div></article><article id="7b0deb7d"><h2>BUY HD — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-14 20:46 UTC · trade 7b0deb7d</div><div class=body>**PAPER TRADING JOURNAL**
 **Date:** Current Session
 **Trade:** HD (Home Depot) | **Action:** BUY | **Size:** 8 Shares | **Entry:** $340.85
 **Regime:** Down/High Volatility
