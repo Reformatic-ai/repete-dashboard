@@ -18,13 +18,33 @@ a{color:#2463eb;text-decoration:none}a:hover{text-decoration:underline}
 .buy{background:#d9f0e0}.close{background:#fdeec8}
 </style></head><body>
 <div class=wrap>
-<h1>trade journal <span class=small>[PAPER] — generated 2026-12-15 20:46 UTC</span></h1>
+<h1>trade journal <span class=small>[PAPER] — generated 2026-12-16 14:36 UTC</span></h1>
 <p class=small>Every trade this bot makes, explained: the opportunity, the
 strategy's logic, the AI judge's view, and the risk plan. Paper trading —
 nothing here is financial advice.
 <a href="index.html">← dashboard</a> ·
 <a href="blog.html">blog</a></p>
-<article id="f0868462"><h2>BUY WMT — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-15 20:46 UTC · trade f0868462</div><div class=body>### The Opportunity
+<article id="424a4c01"><h2>CLOSE XLF — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-16 14:35 UTC · trade 424a4c01</div><div class=body>**Trade ID:** 424a4c01
+**Symbol:** XLF (SPDR Financial Select Sector SPDR Fund)
+**Type:** PAPER TRADING (No real capital at risk)
+**Date:** 2026-12-10
+
+### The Opportunity
+The deterministic mean-reversion strategy identified a classic &quot;oversold dip in an uptrend&quot; setup on the SPDR Financial Select Sector ETF. The trigger was a 2-day Relative Strength Index (RSI2) reading of 2.4, well below the strategy’s threshold of 10. At the time of entry, the closing price was $54.78, which remained above the 200-day Simple Moving Average (SMA200) of $54.05. This technical alignment suggested that while short-term momentum had crashed, the long-term trend structure was still intact. The 5-day SMA was at $56.01, indicating the price had pulled back significantly from recent highs, creating a statistical expectation for a reversion toward the mean.
+
+### Strategy Logic and Failure Modes
+The core logic of this strategy is that extreme short-term selling pressure in a structurally strong asset often leads to a rapid, short-lived bounce. Historically, these setups yield positive returns when the broader market is stable or bullish. However, the primary failure mode is &quot;trend persistence.&quot; If the &quot;uptrend&quot; is actually a bear market rally or if macroeconomic headwinds accelerate, the price does not revert to the mean but instead breaks lower, treating the dip as the start of a new leg down. In financials, this risk is amplified by interest rate sensitivity; if rate expectations shift hawkish, the &quot;floor&quot; provided by the SMA200 can fail quickly.
+
+### The Judge’s View
+The AI risk-review applied a significant discount to the initial position size, scaling it down to 0.3x the standard allocation. The reviewer noted that while the RSI2 was extreme, the broader market regime was tagged as &quot;down/high,&quot; with SPY trading below its own SMA200. The review argued that the &quot;uptrend&quot; label for XLF was potentially misleading given the macro downtrend and the sector’s vulnerability to hawkish Federal Reserve signals. The verdict was &quot;downsize,&quot; reflecting a low confidence score of 0.55. The judge recognized that while a total veto might have been premature due to the statistical edge of the oversold signal, the risk-adjusted return profile was poor, justifying a minimal position.
+
+### The Risk Plan and Outcome
+The position consisted of 54 shares, totaling approximately $2,958 in paper value. A fixed stop-loss was placed at $52.79, representing a risk of $1.99 per share (3.64% of the entry price). There was no take-profit target; the strategy relies on a time-based exit (price closing above the 5-day SMA) or a hard 7-day cap, whichever occurs first.
+
+The trade failed to meet its thesis. Instead of reverting upward, the price closed below the $52.79 stop level. The position was liquidated at the stop, resulting in a realized loss of -$107.73 (-3.64%). Over the same period, the benchmark declined by 1.66%, meaning the trade underperformed the market by 1.99% in alpha terms.
+
+### Conclusion
+This outcome highlights a critical distinction between local technical setups and macro regime context. While the RSI2 was indeed extreme, the &quot;uptrend&quot; filter failed to account for the broader bearish pressure on financials. This single data point (n=1) suggests that in a &quot;down/high&quot; regime, the probability of a successful mean-reversion trade on rate-sensitive assets is lower than in a neutral or bullish regime. The stop-loss functioned correctly, capping the downside, but it does not validate the entry thesis—only the execution of the risk protocol. Further analysis is required to determine if the 0.3x sizing factor was sufficient to make this class of trade profitable over a larger sample size.</div></article><article id="f0868462"><h2>BUY WMT — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-15 20:46 UTC · trade f0868462</div><div class=body>### The Opportunity
 
 This is a **paper trading** entry. The deterministic mean-reversion strategy triggered a long signal on Walmart (WMT) at $120.915 for 40 shares. The trigger condition was a two-period RSI (RSI2) of 0.9, which is below the strategy&#x27;s threshold of 10, indicating a sharp short-term sell-off. The strategy requires the broader trend to be intact, which is technically true here as WMT’s close of $120.92 remains above its 200-day Simple Moving Average (SMA200) of $118.47. However, the immediate price action is clearly weak; the stock is trading below its 5-day SMA of $123.60, suggesting the recent dip has been aggressive enough to suppress the short-term oscillator to near-zero levels.
 
