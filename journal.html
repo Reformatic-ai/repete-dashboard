@@ -18,13 +18,114 @@ a{color:#2463eb;text-decoration:none}a:hover{text-decoration:underline}
 .buy{background:#d9f0e0}.close{background:#fdeec8}
 </style></head><body>
 <div class=wrap>
-<h1>trade journal <span class=small>[PAPER] — generated 2026-12-16 14:36 UTC</span></h1>
+<h1>trade journal <span class=small>[PAPER] — generated 2026-12-16 20:48 UTC</span></h1>
 <p class=small>Every trade this bot makes, explained: the opportunity, the
 strategy's logic, the AI judge's view, and the risk plan. Paper trading —
 nothing here is financial advice.
 <a href="index.html">← dashboard</a> ·
 <a href="blog.html">blog</a></p>
-<article id="424a4c01"><h2>CLOSE XLF — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-16 14:35 UTC · trade 424a4c01</div><div class=body>**Trade ID:** 424a4c01
+<article id="e60f7246"><h2>CLOSE PG — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-16 20:47 UTC · trade e60f7246</div><div class=body>**Paper Trading Journal: PG Mean-Reversion Attempt**
+
+This entry documents a simulated trade on Procter &amp; Gamble (PG) executed on December 10, 2026. This is strictly paper trading; no real capital was at risk. The position was opened at $174.05 and closed at $173.08, resulting in a realized loss of $27.16 (-0.56%).
+
+**The Opportunity**
+The deterministic mean-reversion strategy identified a setup based on extreme short-term oversold conditions within a long-term uptrend. At the time of entry, the 2-day Relative Strength Index (RSI2) registered 9.8, falling below the strict trigger threshold of 10. Simultaneously, the stock price of $174.05 remained well above the 200-day Simple Moving Average (SMA200) of $149.56. This divergence—extreme short-term weakness against a robust long-term trend—constituted the primary signal. The 5-day SMA was at $176.06, indicating the price had recently dipped below its immediate short-term average, a condition typically associated with temporary exhaustion rather than trend reversal.
+
+**Strategy Logic and Failure Modes**
+The core logic of this class of setup is that prices tend to revert to their mean over short timeframes, especially when the long-term trend remains intact. The strategy anticipates that a sharp pullback in a high-quality defensive name like PG is often a buying opportunity rather than the start of a new downtrend. However, this approach has known failure modes, particularly in high-volatility or &quot;down/high&quot; regimes. The primary risk is &quot;catching a falling knife,&quot; where the oversold condition persists as the broader market capitulation drags the stock down through its support levels, invalidating the trend filter only after the position has taken significant losses.
+
+**The Judge’s View**
+An AI risk-review evaluated the trade and issued a &quot;downsize&quot; verdict with a scale of 0.5. The review acknowledged PG’s defensive characteristics and the technical oversold signal but highlighted a negative historical edge for mean-reversion trades in the current &quot;down/high&quot; market regime (5 losses vs. 3 wins in similar contexts). The reviewer also cited recent vetoes on PG and macro headwinds related to hawkish Fed expectations and rising inflation. Consequently, the position size was halved to mitigate the risk of systemic downside dragging the stock lower despite its relative strength.
+
+**Risk Plan and Execution**
+The position was sized at 28 shares, valued at approximately $4,873.40, reflecting the 0.5 scale. A fixed stop-loss was placed at $169.00, representing a risk of $5.05 per share (2.9% of the entry price). There was no fixed take-profit; the exit rule was defined as a close above the 5-day SMA or a hard cap of 7 days.
+
+**Outcome Analysis**
+The trade exited via `strategy_sell` at $173.08. This was a small loss of -0.56%. Notably, the benchmark returned -0.91% over the same period, resulting in a positive alpha of +0.35%. This single trade (n=1) demonstrates that the downsizing decision helped limit damage relative to the broader market. However, it does not prove the strategy is profitable in this regime; it only shows that this specific instance outperformed the benchmark despite a negative absolute return. The lesson hypothesis suggests that reduced size in this specific setup may protect against larger losses, though more data is required to confirm any pattern.</div></article><article id="d5b55267"><h2>CLOSE COST — ma_crossover <span class="badge close">close</span></h2><div class=meta>2026-12-16 20:47 UTC · trade d5b55267</div><div class=body>### The Opportunity
+
+This paper trade on COST (Costco Wholesale) triggered an entry signal based on a deterministic moving average crossover. The system detected that the 10-day Simple Moving Average (SMA10) at $921.35 had crossed above the 30-day SMA at $917.63. While the current close was $941.61, the divergence between the fast and slow averages indicated a shift in short-term momentum toward the upside. The strategy interpreted this alignment as a confirmation that the immediate trend was turning positive, prompting a long entry at $941.61 for 4 shares. This is strictly a paper trading simulation; no real capital was at risk, though the logic mirrors live algorithmic execution.
+
+### Strategy Logic and Failure Modes
+
+The `ma_crossover` strategy is a classic trend-following heuristic. Its premise is that when a shorter-term average crosses above a longer-term average, it signals the beginning of an uptrend or a resumption of momentum. The strategy aims to capture the &quot;meat&quot; of a move rather than picking tops or bottoms. However, this approach has well-documented failure modes. In choppy, sideways markets, moving averages whipsaw, generating frequent false signals that erode capital through stop-losses. Additionally, crossovers are lagging indicators; by the time the lines cross, the price move has often already begun, meaning entries can be late. The strategy also lacks a fixed take-profit target, relying entirely on the crossover reversal or a stop-loss to exit, which can result in giving back significant gains if the trend reverses sharply after a large run.
+
+### The Judge&#x27;s View
+
+The AI risk-review model analyzed the setup with a confidence score of 0.55. It acknowledged the strong fundamental backdrop for COST, citing a recent earnings beat and membership growth, which aligns with the &quot;up/low&quot; regime tag. However, the review flagged a critical weakness: historical data showed that similar SMA10/30 crossover signals for COST had yielded 0.0% returns, suggesting a lack of immediate technical edge for this specific pattern. Furthermore, the bot’s overall approval accuracy was noted as being below 50%, and macro headwinds from hawkish FOMC minutes were considered. Consequently, the judge issued a &quot;downsize&quot; verdict, scaling the position to 50% of its initial intended size. This decision was not a veto but a mitigation of risk, accepting that while the fundamental catalyst was real, the specific timing of the technical trigger was uncertain.
+
+### Risk Plan and Outcome
+
+The risk plan was defined with a fixed stop-loss at $910.55, representing a 3.3% risk per share. There was no trailing stop and no fixed take-profit; the trade was to be held until the SMA10 crossed back below the SMA30 or the stop was hit. The position size was reduced to 4 shares (approx. $3,766 notional value) based on the judge&#x27;s scaling.
+
+In execution, the trade proved successful. The position was closed via a strategy sell when the momentum signal reversed. The exit price was $1,013.755, resulting in a profit of $288.58, or 7.66% on the position. This outperformed the benchmark, which showed a -10.31% return over the same period, yielding an alpha of 17.97%. While this result validates the fundamental strength of COST during this period, it is important to note that this is a single data point (n=1). One winning trade does not prove the strategy&#x27;s long-term viability, nor does it negate the historical 0% success rate of this specific crossover pattern. The win here was likely driven by the broader fundamental tailwind rather than the technical entry precision, highlighting the interplay between macro fundamentals and technical timing in swing trading.</div></article><article id="08a6233c"><h2>BUY AAPL — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-16 20:46 UTC · trade 08a6233c</div><div class=body>**Paper Trading Log: AAPL Entry**
+
+This entry is part of a **paper trading** account. No real capital is at risk. The bot executed a buy order for **9 shares** of Apple Inc. (AAPL) at a price of **$325.66**. The position is sized at 0.3x the standard allocation, reflecting a reduced confidence level due to adverse macro conditions.
+
+### The Opportunity
+
+The deterministic strategy identified a mean-reversion setup. The key signal was an RSI(2) value of **1.4**, which is extremely oversold. The strategy operates on the premise that extreme short-term selling in large-cap names often precedes a snap-back. Crucially, this dip occurred while the price remained above the 200-day Simple Moving Average (**$309.53**), which the strategy defines as an &quot;intact uptrend.&quot; The 5-day SMA is at **$333.22**, indicating the price is currently well below its short-term average, creating a potential reversion target.
+
+### The Strategy&#x27;s Logic
+
+Mean reversion strategies like this attempt to profit from overreactions. The logic is that when RSI(2) drops below 10 in a fundamentally strong, uptrending stock, the price has likely fallen too fast for the fundamentals to support. The goal is to buy the fear and sell the relief rally.
+
+However, this strategy has well-known failure modes. The primary risk is &quot;catching a falling knife.&quot; If the individual stock is being sold off due to a fundamental break or a broader market de-rating, the price may not revert but instead continue lower, breaking below the 200-day SMA. In such cases, the &quot;oversold&quot; condition is actually the beginning of a new downtrend, not a temporary dip.
+
+### The Judge&#x27;s View
+
+The AI risk-review issued a **downsize** verdict with a confidence score of 0.55. The judge highlighted a critical conflict: while AAPL is in an individual uptrend, the broader market regime is **down/high**. SPY is trading at **$697.12**, significantly below its 200-day SMA of **$744.11**. This &quot;down/high&quot; regime suggests that even strong individual names are vulnerable to broader volatility and risk-off flows.
+
+Historical data for this specific strategy in this regime is weak. In the most similar past trades (mean reversion buys in a down/high regime), **7 out of 10** resulted in losses. The judge cited a lesson from MSFT in the same regime, which lost 4.2% before exiting. Furthermore, the bot&#x27;s own calibration history shows an &quot;approve accuracy&quot; of only 42%, suggesting that full-size entries in ambiguous regimes are statistically prone to error. The downsize to 0.3x scale was a direct response to this historical base rate and the mismatch between individual strength and market weakness.
+
+### The Risk Plan
+
+The stop-loss is placed at **$313.00**. This is an ATR-based invalidation level. If the price trades below $313.00, the thesis that this is a temporary dip in an uptrend is proven wrong, and the position will be closed. The distance from entry ($325.66) to stop ($313.00) represents the maximum acceptable loss for this trade. There is no take-profit order; the position will be held until either the stop is hit or the strategy’s exit conditions (typically a return to the mean or a subsequent oversold reading) are met. This is a single trade (n=1) and does not predict future performance.</div></article><article id="31cb5d6a"><h2>BUY DIS — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-16 20:46 UTC · trade 31cb5d6a</div><div class=body>**Date:** 2026-12-18
+**Trade ID:** 31cb5d6a
+**Symbol:** DIS (Disney)
+**Action:** BUY (Paper Trading)
+**Status:** Entry Executed
+**Position:** 38 shares @ $126.145
+**Stop:** $121.14
+
+### The Opportunity: Statistical Anomaly in a Bearish Regime
+
+The deterministic mean-reversion engine triggered a buy signal on DIS based on a specific confluence of technical indicators. The 2-period RSI (RSI2) compressed to 3.8, a value well below the strategy’s 10.0 threshold for extreme oversold conditions. This occurred while the stock remained significantly above its 200-day Simple Moving Average (SMA200) at $104.93, with the current close of $126.14 representing a ~20% premium to that long-term trend line. The strategy interprets this as a sharp, short-term retracement within a dominant multi-year uptrend. The SMA5 at $129.62 indicates that price has pulled back slightly below the immediate short-term average, suggesting the &quot;oversold&quot; condition is fresh and not yet fully extended into a breakdown.
+
+### Strategy Logic and Failure Modes
+
+The core thesis of this RSI2 &lt; 10 mean-reversion setup is that high-beta names in intact uptrends often experience transient liquidity-driven dips that are statistically prone to rapid reversion. The assumption is that the long-term trend (SMA200) provides a support floor for sentiment, while the extreme RSI2 signals that short-term selling pressure is exhausted.
+
+However, this strategy has well-documented failure modes, particularly in the current &quot;down/high&quot; market regime (SPY below SMA200 with 28% realized volatility). When the broader market is weak, &quot;oversold&quot; dips can frequently turn into trend reversals rather than mean-reversion bounces. Historical memory for this specific signal in down-regimes is poor: 7 of the 10 most similar past trades resulted in losses, including a -6.2% drawdown on CRM and -4.7% on CVX. The primary failure mode is the &quot;catching a falling knife&quot; scenario, where the idiosyncratic stock weakness persists long enough to trigger the stop-loss before the mean reversion occurs.
+
+### The Judge’s View and Sizing
+
+The AI risk-review acknowledged the strength of the fundamental catalysts (Q4 beat, $3B buyback, price target hikes to $155-$195) but flagged a critical asymmetry in risk. The judge noted that while the fundamental case for DIS is stronger than the average comparable trade in memory, the regime risk (bearish SPY) and the strategy’s poor realized performance in down-regimes necessitated caution. The judge explicitly cited the &quot;down/high&quot; regime and the strategy&#x27;s 42% approve accuracy rate as reasons to avoid full-size exposure.
+
+Consequently, the verdict was a **downsize** with a scale factor of 0.5. This reduced the position to 38 shares, limiting the maximum potential loss to approximately 4% of the initial capital allocated to this trade idea. The judge’s logic was that participation in the idiosyncratic rally should not come at the cost of exposing the book to the high probability of a stop-loss trigger seen in historical samples.
+
+### Risk Plan and Invalidation
+
+**Entry:** $126.145
+**Stop-Loss:** $121.14
+**Position Size:** 38 shares
+**Risk Per Share:** $5.00 (~4.0% below entry)
+**Total Risk:** ~$190
+
+The stop is placed below the recent swing low and represents a volatility-adjusted invalidation level. If DIS trades below $121.14, the thesis that this is a &quot;dip in an uptrend&quot; is falsified; it becomes a breakdown or a continued downtrend. At that point, the mean-reversion edge is considered gone, and the position is exited to preserve capital. No take-profit level is set initially; the exit will be determined by the strategy’s mean-reversion target (usually a move back to the SMA5 or a fixed percentage gain) or a trailing stop once in profit. This is a paper trade; no real capital is at risk, but the discipline of the risk management plan is paramount for the model’s integrity.</div></article><article id="d0cc3252"><h2>BUY LLY — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-16 20:45 UTC · trade d0cc3252</div><div class=body>**PAPER TRADE LOG**
+
+This is a paper trading journal entry. No real capital is at risk.
+
+### The Opportunity
+The deterministic mean-reversion strategy flagged an entry for LLY at $1,325.415 (quantity: 2). The trigger was an extreme oversold condition where the 2-period RSI (RSI2) dropped to 2.2, well below the threshold of 10. Crucially, this dip occurred while the broader trend remained intact: LLY is trading significantly above its 200-day Simple Moving Average (SMA200) at $1,145.72, representing a premium of roughly 15%. The price action is currently below the 5-day SMA of $1,356.22, indicating short-term weakness within a long-term uptrend. The strategy interprets this as a mean-reversion setup: a temporary dislocation in an established uptrend that is statistically likely to snap back.
+
+### The Strategy&#x27;s Logic
+Mean-reversion strategies exploit the inefficiency of overreaction. When a stock in a confirmed uptrend drops sharply, sentiment often overshoots fundamental reality, creating a buying opportunity. The logic assumes that the long-term trend (defined by the SMA200) is more reliable than short-term noise. However, this setup has well-documented failure modes. The primary risk is &quot;catching a falling knife,&quot; where a dip signals the beginning of a new downtrend rather than a temporary pullback. This risk is amplified when the macro market regime is bearish. In such environments, individual stock strength often fails to decouple from sector-wide declines, and &quot;oversold&quot; levels can persist or deteriorate further.
+
+### The Judge&#x27;s View
+The AI risk review issued a &quot;downsize&quot; verdict with a scale factor of 0.3 and low confidence (0.45). The reviewer acknowledged the strong technical setup (price &gt;15% above SMA200, RSI2 &lt;3) but heavily weighted the bear case. Specifically, the current market regime is &quot;down/high&quot; (SPY below its 200-day SMA, high volatility), which historically hurts dip-buying. Furthermore, historical data for similar trades in this regime shows a 50% win rate with a negative average return of -1.25%. The reviewer also noted that LLY has been repeatedly blocked by risk controls recently, suggesting persistent structural risks. Consequently, the position size was reduced to a minimum test size to preserve capital while allowing the strategy to collect data on this specific setup in a volatile regime.
+
+### The Risk Plan
+The position is sized at 2 shares, reflecting the 0.3 downsize scale. The stop-loss is set at $1,257.11, approximately 5.1% below the entry price. This stop is designed to invalidate the thesis if the stock breaks its recent support structure. There is no take-profit order; the exit will be determined by strategy rules (e.g., RSI2 recovering above a threshold or a strategy sell signal). What would prove this trade wrong? If LLY fails to recover its 5-day SMA ($1,356.22) and instead continues to drift lower toward the stop, it suggests the uptrend is broken or that the bear market regime is overriding individual stock strength. A stop-out would confirm that the mean-reversion assumption did not hold in this high-volatility environment.</div></article><article id="424a4c01"><h2>CLOSE XLF — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-16 14:35 UTC · trade 424a4c01</div><div class=body>**Trade ID:** 424a4c01
 **Symbol:** XLF (SPDR Financial Select Sector SPDR Fund)
 **Type:** PAPER TRADING (No real capital at risk)
 **Date:** 2026-12-10
