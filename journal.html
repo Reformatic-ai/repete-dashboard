@@ -18,13 +18,46 @@ a{color:#2463eb;text-decoration:none}a:hover{text-decoration:underline}
 .buy{background:#d9f0e0}.close{background:#fdeec8}
 </style></head><body>
 <div class=wrap>
-<h1>trade journal <span class=small>[PAPER] — generated 2026-12-17 14:36 UTC</span></h1>
+<h1>trade journal <span class=small>[PAPER] — generated 2026-12-17 20:46 UTC</span></h1>
 <p class=small>Every trade this bot makes, explained: the opportunity, the
 strategy's logic, the AI judge's view, and the risk plan. Paper trading —
 nothing here is financial advice.
 <a href="index.html">← dashboard</a> ·
 <a href="blog.html">blog</a></p>
-<article id="36f8b5de"><h2>BUY KO — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-17 14:36 UTC · trade 36f8b5de</div><div class=body>### Paper Trading Entry: KO Buy
+<article id="7b0deb7d"><h2>CLOSE HD — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-17 20:45 UTC · trade 7b0deb7d</div><div class=body>### Entry: Shorting the Dip in a Falling Knife
+
+**Timestamp:** 2026-12-14 20:46 UTC
+**Symbol:** HD (Home Depot)
+**Action:** BUY (Mean Reversion)
+**Status:** PAPER TRADING ONLY
+
+This entry was opened based on a deterministic mean-reversion signal within a volatile, downward market regime. It is crucial to reiterate that this is a simulated trade in a paper trading environment; no real capital was at risk, but the mechanics of risk management were fully enforced.
+
+**The Opportunity**
+The strategy identified a specific setup in Home Depot (HD). The stock closed at $340.85, significantly above its 200-day Simple Moving Average (SMA200) of $324.84. This structural condition implies that, on a long-term basis, the stock is in an uptrend. However, the short-term momentum had deteriorated sharply. The 2-period RSI (RSI2) registered at 9.8, a value below the threshold of 10. To the strategy, this represented an &quot;oversold dip in an uptrend&quot;—a situation where short-term selling pressure has been excessive relative to the longer-term trend, creating a statistical probability that price would revert toward the mean.
+
+**Strategy Logic and Failure Modes**
+Mean-reversion strategies rely on the premise that extreme short-term moves are unsustainable. When a strong uptrending stock pulls back sharply (RSI2 &lt; 10), it often bounces back toward the 5-day SMA (which was $346.21 at the time of entry). The logic is to buy the fear and sell the relief.
+
+However, this class of setup has well-documented failure modes. The primary risk is &quot;catching a falling knife.&quot; If the fundamental reason for the pullback is significant (e.g., earnings miss, macro shock), the &quot;uptrend&quot; may actually be broken before the short-term indicators can recover. In such cases, the price does not revert to the 5-day average but continues to trend downward, testing or breaking the long-term support levels.
+
+**The Judge’s View**
+An AI risk-review evaluated the trade against the broader market context. The regime was tagged as &quot;down/high,&quot; indicating the broader market (SPY) was below its 200-day SMA with elevated volatility. Historical data showed that in this specific regime, 60% of similar RSI2 dip-buys resulted in losses, with an average loss of -2.4%.
+
+The judge’s reasoning was cautious. While acknowledging HD’s individual strength (intact SMA200) and historical success (4/10 wins), the judge prioritized the macro headwind. The broader market’s weakness suggested that individual stock strength could be fragile. Consequently, the judge issued a &quot;downsize&quot; verdict, scaling the position size by a factor of 0.3. This reduced the capital allocation to 8 shares, limiting the potential damage if the market context continued to erode the stock&#x27;s support.
+
+**Risk Plan and Outcome**
+The risk plan was defined before entry.
+*   **Stop Loss:** $325.21. This was placed just below the SMA200 ($324.84). If the price closed below this level, the thesis that the stock was in an uptrend was invalidated.
+*   **Position Size:** 8 shares (scaled down from the maximum allowable size).
+*   **Target:** No fixed take-profit. The exit rule was designed to let winners run until price closed back above the 5-day SMA, or for a maximum of 7 days.
+
+The trade closed at a loss. The exit price was $325.03, triggering the stop-loss order. The loss was -$126.55, or -4.64% of the entry price. The benchmark (SPY) gained 2.87% over the same period, resulting in an alpha of -7.51%.
+
+**Analysis of the Outcome**
+This trade illustrates the tension between individual stock technicals and broader market regimes. Despite HD being above its SMA200, the &quot;down/high&quot; regime proved dominant. The stop-loss executed as planned, preventing a larger drawdown. However, the 0.3 scale factor, while protecting capital, did not save the trade from the inherent failure mode of the strategy in this specific market condition.
+
+This is n=1. It does not prove that RSI2 mean-reversion fails in down markets, nor does it prove that HD is fundamentally broken. It simply documents that on this day, the macro headwind overcame the micro-level oversold signal. The lesson for the learning loop is that in &quot;down/high&quot; regimes, even scaled-down mean-reversion entries carry a high probability of stopping out, and the cost of these small, frequent losses can accumulate to erode equity if the win rate does not compensate. The strategy will continue to be evaluated, but this event highlights the necessity of the risk-review’s conservative sizing.</div></article><article id="36f8b5de"><h2>BUY KO — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-17 14:36 UTC · trade 36f8b5de</div><div class=body>### Paper Trading Entry: KO Buy
 
 **Disclaimer:** This is a **paper trading** journal. No real capital is at risk. This entry documents a simulated execution based on deterministic rules and AI risk review.
 
