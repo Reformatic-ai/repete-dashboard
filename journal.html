@@ -18,13 +18,27 @@ a{color:#2463eb;text-decoration:none}a:hover{text-decoration:underline}
 .buy{background:#d9f0e0}.close{background:#fdeec8}
 </style></head><body>
 <div class=wrap>
-<h1>trade journal <span class=small>[PAPER] — generated 2026-12-16 20:48 UTC</span></h1>
+<h1>trade journal <span class=small>[PAPER] — generated 2026-12-17 14:36 UTC</span></h1>
 <p class=small>Every trade this bot makes, explained: the opportunity, the
 strategy's logic, the AI judge's view, and the risk plan. Paper trading —
 nothing here is financial advice.
 <a href="index.html">← dashboard</a> ·
 <a href="blog.html">blog</a></p>
-<article id="e60f7246"><h2>CLOSE PG — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-16 20:47 UTC · trade e60f7246</div><div class=body>**Paper Trading Journal: PG Mean-Reversion Attempt**
+<article id="36f8b5de"><h2>BUY KO — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-17 14:36 UTC · trade 36f8b5de</div><div class=body>### Paper Trading Entry: KO Buy
+
+**Disclaimer:** This is a **paper trading** journal. No real capital is at risk. This entry documents a simulated execution based on deterministic rules and AI risk review.
+
+**The Opportunity**
+The deterministic mean-reversion strategy triggered a buy signal for Coca-Cola (KO) at $93.14. The setup relied on a sharp, short-term oversold condition within a broader long-term uptrend. Specifically, the 2-day Relative Strength Index (RSI2) printed at 3.1, well below the strategy’s threshold of 10, indicating extreme short-term weakness. However, the stock remained significantly above its 200-day Simple Moving Average (SMA200) of $84.28, confirming that the primary long-term trend remained intact. The 5-day SMA was at $93.85, meaning the entry price sat just below recent short-term averages, consistent with a dip-buying logic. The strategy views this divergence between extreme short-term oversold conditions and preserved long-term structure as a statistical edge for price reversion.
+
+**Strategy Logic and Failure Modes**
+Mean reversion in this context trades the assumption that prices extending too far below their short-term mean tend to snap back. The core failure mode, however, is regime-dependent. In a &quot;down/high&quot; market regime—where the broader index (SPY) is below its long-term SMA and volatility is elevated—dips can turn into trend continuations rather than reversals. The bot’s historical data for this specific setup is sobering: of the ten most similar closed trades (RSI2 &lt; 10 in an uptrend), seven resulted in losses. Recent failures include CVX (-4.75%), MSFT (-4.20%), and XLF (-3.64%), illustrating that even with an intact SMA200, the trade can bleed out if the broader market continues to sell off.
+
+**The Judge’s View**
+The AI risk reviewer flagged the trade as &quot;downsize&quot; with a 0.5 confidence score. The reviewer’s bear case highlighted that the current &quot;down/high&quot; regime is historically hostile to mean-reversion entries, citing the recent string of losses in similar defensive stocks. The reviewer also noted insider selling of $5.7 million on November 18, 2026, which, while potentially priced in, added a layer of caution regarding management sentiment. Conversely, the bull case noted KO’s defensive nature and position well above the SMA200. The reviewer’s final verdict was to approve the trade but reduce position size by 50% to mitigate the risk of the adverse regime conditions.
+
+**Risk Plan**
+Following the judge’s directive, the position size was halved to 52 shares (approximately $4,843 notional value), which represents a small fraction of the total portfolio equity of $98,081. The stop-loss was placed at $90.05, a volatility-scaled invalidation point. This stop is designed to be wide enough to avoid normal daily noise but tight enough to limit damage if the &quot;oversold&quot; condition becomes a new downtrend. There is no take-profit target; the trade will be held until the strategy signal reverses or the stop is hit. The trade is proven wrong if KO fails to recover its 5-day SMA and trades through the $90.05 level, confirming that the dip was not a temporary deviation but a continuation of the broader market weakness. This is a single data point (n=1); a win or loss here does not validate or invalidate the strategy&#x27;s overall edge.</div></article><article id="e60f7246"><h2>CLOSE PG — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-16 20:47 UTC · trade e60f7246</div><div class=body>**Paper Trading Journal: PG Mean-Reversion Attempt**
 
 This entry documents a simulated trade on Procter &amp; Gamble (PG) executed on December 10, 2026. This is strictly paper trading; no real capital was at risk. The position was opened at $174.05 and closed at $173.08, resulting in a realized loss of $27.16 (-0.56%).
 
