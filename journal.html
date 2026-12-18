@@ -18,13 +18,58 @@ a{color:#2463eb;text-decoration:none}a:hover{text-decoration:underline}
 .buy{background:#d9f0e0}.close{background:#fdeec8}
 </style></head><body>
 <div class=wrap>
-<h1>trade journal <span class=small>[PAPER] — generated 2026-12-18 14:35 UTC</span></h1>
+<h1>trade journal <span class=small>[PAPER] — generated 2026-12-18 20:47 UTC</span></h1>
 <p class=small>Every trade this bot makes, explained: the opportunity, the
 strategy's logic, the AI judge's view, and the risk plan. Paper trading —
 nothing here is financial advice.
 <a href="index.html">← dashboard</a> ·
 <a href="blog.html">blog</a></p>
-<article id="7b0deb7d"><h2>CLOSE HD — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-17 20:45 UTC · trade 7b0deb7d</div><div class=body>### Entry: Shorting the Dip in a Falling Knife
+<article id="f0868462"><h2>CLOSE WMT — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-18 20:46 UTC · trade f0868462</div><div class=body>**Trade ID:** f0868462
+**Symbol:** WMT
+**Type:** PAPER TRADING (No real capital at risk)
+**Status:** Closed (Win)
+
+### The Opportunity
+The deterministic mean-reversion strategy identified a setup in Walmart (WMT) based on extreme short-term oversold conditions within a broader long-term trend. At the time of entry, the 2-day Relative Strength Index (RSI2) read 0.9, a value well below the 10-point threshold typically associated with capitulation or panic selling. Despite this sharp short-term drop, the stock remained above its 200-day Simple Moving Average (SMA200) at $118.47. The entry price was $120.915, while the 5-day SMA (SMA5) stood at $123.60. The logic here is mechanical: buy an asset that has fallen sharply in the last two days but is still technically in an uptrend, anticipating a reversion to the mean.
+
+### Strategy Logic and Failure Modes
+This &quot;oversold in uptrend&quot; setup is a staple of swing trading. The core assumption is that price extensions are temporary and that momentum will exhaust itself, leading to a bounce toward the short-term average. Historically, this works because panic selling often overshoots intrinsic value in the short term. However, the known failure mode is &quot;trend continuation.&quot; If the 200-day SMA is acting as a ceiling rather than a floor, or if a new negative catalyst breaks the long-term trend, the &quot;oversold&quot; condition can persist, turning the dip into a breakdown. The strategy’s edge relies heavily on the integrity of the longer-term trend; if that trend breaks, the mean-reversion signal becomes a falling knife.
+
+### The Judge’s View
+The AI risk-review analyzed the setup and issued a &quot;downsize&quot; verdict with a 0.5 size scale. The judge highlighted a critical conflict: while WMT is a defensive name, the broader market regime was tagged as &quot;down/high,&quot; suggesting the S&amp;P 500 was significantly below its own 200-day SMA. The judge noted that the strategy’s historical base rate for this specific signal is marginal (4 wins vs. 5 losses in similar past trades) and prone to deep drawdowns. The review reasoned that the &quot;uptrend&quot; defined by the 200-day SMA was likely fragile in a bearish broad-market environment. Consequently, the position size was halved to limit exposure to a potential trend break, acknowledging the possibility of a bounce while capping the risk of a sustained decline.
+
+### Risk Plan and Outcome
+The risk plan was strictly defined by a fixed stop-loss at $115.82, representing a risk of $5.10 per share, or roughly 4.21% of the entry price. There was no fixed take-profit; instead, the trade was designed to exit when the price closed back above the 5-day SMA, or if the 7-day hard cap elapsed. The position size was 40 shares, resulting in a total position value of approximately $4,836.
+
+**Result:**
+The trade exited at $121.675, generating a profit of $30.40 (0.63%). The exit reason was &quot;strategy_sell,&quot; indicating the price had likely closed back above the short-term average, triggering the mean-reversion exit rule.
+
+**Analysis of Outcome:**
+While this is a paper win, the context is crucial. The trade underperformed the benchmark significantly. The benchmark returned 5.9%, resulting in an alpha of -5.27%. The small 0.63% gain suggests the mean-reversion bounce was weak or short-lived, consistent with the judge&#x27;s warning about the fragile uptrend in a down/high regime. This single trade (n=1) does not prove the strategy is broken, nor does it validate it. It does, however, support the lesson hypothesis that RSI2 signals in a bearish broad-market regime, even for defensive stocks, may yield returns that lag the broader market index, highlighting the importance of regime filtering in sizing decisions.</div></article><article id="4b5068bf"><h2>CLOSE JNJ — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-18 20:45 UTC · trade 4b5068bf</div><div class=body>**Date:** 2026-12-11
+**Symbol:** JNJ (Johnson &amp; Johnson)
+**Action:** Buy (Long)
+**Status:** CLOSED (Loss)
+**Paper Trading Only**
+
+This entry documents a short-lived mean-reversion trade on Johnson &amp; Johnson (JNJ), executed as a **paper trade**. No real capital was involved. The strategy identified an extreme oversold condition within a broader long-term uptrend, hoping for a quick reversion to the mean. The trade resulted in a small loss of -0.58% ($16.39), underperforming the benchmark by 3.97 percentage points.
+
+### The Opportunity
+
+The deterministic signal fired when the 2-period Relative Strength Index (RSI2) compressed to **2.6**. In mean-reversion logic, an RSI below 10 suggests that short-term selling pressure has been exhausted, often creating a &quot;floor&quot; for the price. This condition was accompanied by a price of **$257.19**, which remained comfortably above the 200-day Simple Moving Average (SMA200) of **$250.17**. This alignment confirmed the long-term trend was still technically intact, despite the sharp short-term dip. The 5-day SMA was at **$265.56**, indicating the price was significantly below its recent short-term average, reinforcing the &quot;oversold&quot; thesis.
+
+### Strategy Logic and Failure Modes
+
+Mean-reversion strategies trade on the statistical tendency for prices to return to their average after a deviation. The logic here was to buy the dip in a defensive healthcare mega-cap, assuming the pullback was noise rather than a fundamental break. The primary failure mode for this class of setup is catching a &quot;falling knife&quot;—buying an oversold asset that is actually beginning a new, deeper downtrend. In a &quot;down/high&quot; volatility regime, mean-reversion signals often fail because the &quot;reversion&quot; takes weeks or months instead of days, or the price finds a new lower support level before stabilizing.
+
+### The Judge’s View
+
+The AI risk review did not reject the trade but issued a **downsize** verdict with a scale factor of **0.3**. The reasoning cited a recent historical hit-rate of only 2/6 (33% win rate) for this specific setup in a &quot;down/high&quot; regime. The review noted that while JNJ is defensive, the broader market context involved widening credit spreads and Federal Reserve uncertainty, which can override individual stock resilience. The confidence score was moderate (0.55), reflecting the tension between the technical signal and the adverse macro environment. Consequently, the position was sized conservatively to limit exposure while still testing the hypothesis.
+
+### Risk Plan and Outcome
+
+The risk plan established a hard stop-loss at **$245.08**, representing a risk of $12.11 per share (4.71% of entry). The position size was 11 shares, totaling approximately $2,829 in notional value. The exit criteria were twofold: a price close above the 5-day SMA, or a hit on the stop-loss. The hard cap on holding period was 7 days.
+
+The trade was closed via `strategy_sell` at **$255.70**. The exit occurred because the price failed to recover to the 5-day SMA within the expected timeframe, triggering the strategy&#x27;s exit protocol. The result was a loss of **$16.39** (-0.58%). This outcome does not prove the mean-reversion logic is invalid; n=1 is insufficient for that conclusion. However, it highlights the difficulty of timing reversion in high-volatility regimes. The trade underperformed the benchmark (which gained 3.39%), yielding negative alpha of -3.97%. The lesson is not that JNJ is a bad buy, but that this specific short-term reversal signal struggled in the current market conditions. We will continue to monitor the win-rate for RSI2 &lt; 10 setups in &quot;down/high&quot; regimes before adjusting base position sizing.</div></article><article id="7b0deb7d"><h2>CLOSE HD — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-17 20:45 UTC · trade 7b0deb7d</div><div class=body>### Entry: Shorting the Dip in a Falling Knife
 
 **Timestamp:** 2026-12-14 20:46 UTC
 **Symbol:** HD (Home Depot)
