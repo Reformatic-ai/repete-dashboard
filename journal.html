@@ -18,13 +18,59 @@ a{color:#2463eb;text-decoration:none}a:hover{text-decoration:underline}
 .buy{background:#d9f0e0}.close{background:#fdeec8}
 </style></head><body>
 <div class=wrap>
-<h1>trade journal <span class=small>[PAPER] — generated 2026-12-21 14:36 UTC</span></h1>
+<h1>trade journal <span class=small>[PAPER] — generated 2026-12-21 20:47 UTC</span></h1>
 <p class=small>Every trade this bot makes, explained: the opportunity, the
 strategy's logic, the AI judge's view, and the risk plan. Paper trading —
 nothing here is financial advice.
 <a href="index.html">← dashboard</a> ·
 <a href="blog.html">blog</a></p>
-<article id="f0868462"><h2>CLOSE WMT — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-18 20:46 UTC · trade f0868462</div><div class=body>**Trade ID:** f0868462
+<article id="08a6233c"><h2>CLOSE AAPL — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-21 20:46 UTC · trade 08a6233c</div><div class=body>### The Opportunity: Extreme Divergence in a Bearish Regime
+
+This is a paper trade. No real capital was at risk. The deterministic strategy identified an extreme statistical anomaly in Apple (AAPL) on December 16, 2026. The trigger was the 2-day Relative Strength Index (RSI2) dropping to 1.4, a value significantly below the strategy’s threshold of 10. In isolation, such a low reading indicates that the stock has experienced a sharp, short-term decline relative to its recent history. However, the strategy’s validity relies on a secondary condition: the asset must remain in a long-term uptrend. At the time of entry, AAPL closed at $325.66, which was comfortably above its 200-day Simple Moving Average (SMA200) of $309.53. This divergence—an extreme short-term oversold signal within an intact long-term bullish trend—constituted the &quot;mean-reversion&quot; setup. The strategy bets that price will snap back toward the mean (specifically the 5-day SMA, which was at $333.22) rather than continue breaking down.
+
+### Strategy Logic and Failure Modes
+
+Mean-reversion strategies trade the statistical probability that prices deviate significantly from their average and will eventually correct. In large-cap, liquid names like AAPL, these deviations are often driven by algorithmic selling or panic rather than fundamental impairment. The known failure mode for this specific setup is regime mismatch. When the broader market is in a &quot;down/high&quot; regime (as was the case here, with SPY significantly below its own SMA200), individual stocks are more susceptible to sustained downside pressure. The &quot;oversold&quot; signal can easily become &quot;oversold and still falling&quot; if macroeconomic headwinds or sector-wide rotations override the individual stock’s technicals. Historically, this specific combination of strategy and regime has a high frequency of losses.
+
+### The Judge’s View: Downsizing for Risk
+
+The AI risk-review recognized the strength of the individual technicals but flagged the adverse macro context. The review noted that the &quot;down/high&quot; regime contradicts the stable environment usually required for reliable mean-reversion. Furthermore, the review cited historical data showing that 7 out of 10 similar trades in this specific regime context resulted in losses. Given the user’s calibration history, which indicated a tendency for &quot;bad approves&quot; to lead to significant drawdowns, the judge issued a &quot;downsize&quot; verdict. The position size was scaled down to 30% of the standard allocation (a scale of 0.3). This decision was not a rejection of the trade, but a reduction in exposure to acknowledge the elevated probability of failure while still capturing the potential reward if the technicals held.
+
+### Risk Plan and Execution
+
+The trade was executed as a buy of 9 shares at $325.66, for a total position value of $2,930.94. The risk plan was defined by a fixed stop-loss at $313.00, placing the invalidation point approximately 3.89% below the entry price. There was no take-profit target; instead, the strategy was designed to exit as soon as the price closed back above the 5-day SMA, or after a hard cap of 7 days. The &quot;stop&quot; was the only defined downside exit. The thesis was that the price would not close below $313.00. If it did, the trade would be considered a loss, proving that the short-term sell-off was not a temporary dip but a continuation of the broader market’s downward trend.
+
+### Outcome: A Narrow Win
+
+The trade closed with a &quot;strategy_sell&quot; signal. AAPL recovered from the dip, and the exit price was $342.05. This resulted in a gross profit of $147.51, or 5.03% on the position. The stock had successfully mean-reverted, closing back above the 5-day SMA, which triggered the exit.
+
+However, an honest assessment of this win requires nuance. While the trade was profitable, it underperformed the benchmark. The benchmark return for the same period was 5.38%, resulting in an alpha of -0.34%. This means that while the strategy successfully identified a dip, the recovery was not exceptional enough to beat simply holding the market or the asset over that specific window. The result serves as a cautionary note: a &quot;win&quot; in absolute terms does not equate to skill or edge if it fails to outperform the underlying asset&#x27;s movement. This is n=1. A single trade proves that the setup can work, but it does not prove that it is reliable, especially given the adverse regime context and the judge’s initial low confidence. The trade remains a paper result, and future performance in the &quot;down/high&quot; regime will be the true test of this strategy’s viability.</div></article><article id="31cb5d6a"><h2>CLOSE DIS — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-21 20:45 UTC · trade 31cb5d6a</div><div class=body>**Entry: Paper Trade 31cb5d6a | DIS (Walt Disney Co.)**
+*Status: Closed | Result: Win (+3.77%)*
+
+### The Opportunity
+This was a classic mean-reversion setup identified by the deterministic strategy on a &quot;down/high&quot; market regime. The primary signal was an extreme oversold condition, with the 2-day Relative Strength Index (RSI2) dropping to 3.8, well below the trigger threshold of 10. Crucially, this dip occurred within an intact long-term uptrend, as the closing price of $126.14 remained significantly above the 200-day Simple Moving Average (SMA200) of $104.93. The 5-day SMA was at $129.62, indicating a short-term pullback from recent highs. The strategy viewed this as a &quot;sale&quot; in a strong bull market, betting that the price would revert to the mean (the 5-day average) over a short horizon of days rather than weeks.
+
+### Strategy Logic &amp; Failure Modes
+The core thesis of this strategy is that strong trends occasionally experience sharp, irrational selling pressure that creates temporary dislocations. By buying when short-term momentum is exhausted (RSI2 &lt; 10) but long-term trend strength is preserved (Price &gt; SMA200), the bot aims to capture the snap-back rally.
+
+However, this setup has known failure modes, particularly in &quot;down/high&quot; regimes where the broader market (SPY) is below its 200-day average and volatility is elevated. In bearish or high-volatility environments, an &quot;oversold&quot; asset can often stay oversold or break down further, turning a dip-buy into a catch-falling-knife scenario. Historical memory for this specific signal in down-regimes has been poor, with a majority of similar trades resulting in losses, including significant drawdowns on comparable tech and energy names.
+
+### The Judge’s View
+The AI risk-review flagged this trade for a **downsize** at a scale of 0.5 (half-size). While the fundamental case for DIS was strong—cited for a recent Q4 earnings beat and $3B buyback—the judge noted that the idiosyncratic strength did not outweigh the regime risk. The review highlighted that the strategy’s realized performance in down-regimes had a low approval accuracy rate (42%) and a history of stop-loss triggers. The judge reasoned that while the catalyst (earnings) differentiated this trade from past failures, the high probability of a stop-out in a bearish macro environment necessitated reducing position size to limit downside exposure while still allowing for partial upside participation.
+
+### Risk Plan &amp; Execution
+*   **Entry:** 38 shares bought at $126.145 (half-size position).
+*   **Stop Loss:** Fixed at $121.14 (-3.97% risk per share). No trailing stop.
+*   **Exit Rule:** Close &gt; 5-day SMA, 7-day hard cap, or stop hit.
+*   **Plan Validation:** The trade thesis was that price would recover above the 5-day SMA.
+
+### Outcome vs. Plan
+The trade executed exactly as planned. DIS recovered from the $126.14 entry and closed above the 5-day SMA, triggering the `strategy_sell` exit at $130.895. The position yielded a **+3.77% return** ($180.50 profit in this paper portfolio).
+
+**What this proves:** It confirms that the mean-reversion logic can work even in adverse regimes if the individual stock’s momentum is strong enough to decouple from the broader market.
+**What this does not prove:** One win is n=1. The trade underperformed the benchmark (SPY) which returned +5.38% over the same period (alpha: -1.61%). This suggests that while the bot correctly identified the local dip, it missed the broader market strength during the recovery. The half-size protection preserved capital, but the full upside of the macro rally was captured better by holding the index than by the idiosyncratic swing trade.
+
+*Disclaimer: This is a record of paper trading only. No real capital was at risk. This is not financial advice.*</div></article><article id="f0868462"><h2>CLOSE WMT — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-18 20:46 UTC · trade f0868462</div><div class=body>**Trade ID:** f0868462
 **Symbol:** WMT
 **Type:** PAPER TRADING (No real capital at risk)
 **Status:** Closed (Win)
