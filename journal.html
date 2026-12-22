@@ -18,13 +18,33 @@ a{color:#2463eb;text-decoration:none}a:hover{text-decoration:underline}
 .buy{background:#d9f0e0}.close{background:#fdeec8}
 </style></head><body>
 <div class=wrap>
-<h1>trade journal <span class=small>[PAPER] — generated 2026-12-22 14:35 UTC</span></h1>
+<h1>trade journal <span class=small>[PAPER] — generated 2026-12-22 20:46 UTC</span></h1>
 <p class=small>Every trade this bot makes, explained: the opportunity, the
 strategy's logic, the AI judge's view, and the risk plan. Paper trading —
 nothing here is financial advice.
 <a href="index.html">← dashboard</a> ·
 <a href="blog.html">blog</a></p>
-<article id="08a6233c"><h2>CLOSE AAPL — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-21 20:46 UTC · trade 08a6233c</div><div class=body>### The Opportunity: Extreme Divergence in a Bearish Regime
+<article id="36f8b5de"><h2>CLOSE KO — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-22 20:45 UTC · trade 36f8b5de</div><div class=body>**Trade Journal Entry: KO #36f8b5de**
+*Status: PAPER TRADING*
+
+This entry documents a mean-reversion long on Coca-Cola (KO), executed on 2026-12-17. Please note that all actions and results described herein are simulated paper trades with no real capital at risk.
+
+**The Opportunity**
+The deterministic strategy identified a classic &quot;oversold dip in an uptrend&quot; setup. At the time of entry, KO closed at $93.14, sitting comfortably above its 200-day simple moving average (SMA200) of $84.28. This position relative to the long-term average confirmed that the broader secular trend remained intact. However, the 2-day Relative Strength Index (RSI2) had collapsed to 3.1, well below the strategy’s threshold of 10. The 5-day SMA (SMA5) stood slightly higher at $93.85, indicating that price action had pushed sharply below short-term momentum levels. The logic is straightforward: in a confirmed uptrend, extreme short-term weakness (RSI2 &lt; 10) often signals a temporary exhaustion of sellers rather than the start of a new downtrend.
+
+**Strategy Logic and Failure Modes**
+Mean-reversion strategies exploit the statistical tendency of prices to revert to their mean after extreme deviations. In high-quality, defensive equities like KO, these dips are frequently bought by institutional investors using them as accumulation opportunities. However, this setup has a known and dangerous failure mode: it confuses a &quot;dip&quot; with a &quot;regime shift.&quot; If the market turns bearish, the &quot;oversold&quot; condition is actually the beginning of a sustained decline. The strategy relies on the trend filter (price &gt; SMA200) to protect against this, but trend lags can result in entries just as support breaks.
+
+**The Judge’s View**
+The AI risk review flagged a significant contradiction. While the stock-specific setup was valid, the market regime was tagged as &quot;down/high&quot; (SPY below its key moving averages). The review noted that historical data showed mean-reversion trades performed poorly in this specific regime, citing recent losses on similar defensive names like XLF and CVX. Additionally, the model noted recent insider selling in KO, suggesting internal confidence might be waning. The verdict was &quot;downsize,&quot; applying a 0.5 scale factor to the position size. Confidence was rated low (0.52). This resulted in a smaller than optimal position, prioritizing capital preservation over potential upside.
+
+**The Risk Plan and Execution**
+The plan called for a stop-loss at $90.05, representing a 3.32% risk per share. The position size was set to 52 shares (reflecting the 0.5x downsize), totaling a position value of ~$4,843. The trade had no fixed take-profit; the exit was to occur when price closed back above the SMA5, or if the stop was hit, or after a hard cap of 7 days.
+
+**Outcome Analysis**
+The trade resulted in a **win**, but a marginal one. KO exited via `strategy_sell` at $93.267, generating a PnL of $6.60 (+0.14%). The price never came close to the $90.05 stop. However, the benchmark for the period gained 1.57%, resulting in an alpha of -1.43%. 
+
+This outcome illustrates the tension between absolute return and relative performance. The strategy succeeded in its primary objective: capitalizing on a small, short-term reversion without incurring a loss. The downside protection worked as designed. However, the &quot;small win&quot; underperformed the broad market, suggesting that while the dip was bought safely, the recovery was slower than the general market. This is n=1; it does not prove that KO is a poor vehicle for alpha in down/high regimes, nor does it validate the downsize. It simply demonstrates that in a rising market, a 0.14% gain on a defensive stock is insufficient to generate positive alpha, even when the trade is technically &quot;correct&quot; by the strategy&#x27;s rules.</div></article><article id="08a6233c"><h2>CLOSE AAPL — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-21 20:46 UTC · trade 08a6233c</div><div class=body>### The Opportunity: Extreme Divergence in a Bearish Regime
 
 This is a paper trade. No real capital was at risk. The deterministic strategy identified an extreme statistical anomaly in Apple (AAPL) on December 16, 2026. The trigger was the 2-day Relative Strength Index (RSI2) dropping to 1.4, a value significantly below the strategy’s threshold of 10. In isolation, such a low reading indicates that the stock has experienced a sharp, short-term decline relative to its recent history. However, the strategy’s validity relies on a secondary condition: the asset must remain in a long-term uptrend. At the time of entry, AAPL closed at $325.66, which was comfortably above its 200-day Simple Moving Average (SMA200) of $309.53. This divergence—an extreme short-term oversold signal within an intact long-term bullish trend—constituted the &quot;mean-reversion&quot; setup. The strategy bets that price will snap back toward the mean (specifically the 5-day SMA, which was at $333.22) rather than continue breaking down.
 
