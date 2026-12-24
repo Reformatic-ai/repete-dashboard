@@ -18,13 +18,28 @@ a{color:#2463eb;text-decoration:none}a:hover{text-decoration:underline}
 .buy{background:#d9f0e0}.close{background:#fdeec8}
 </style></head><body>
 <div class=wrap>
-<h1>trade journal <span class=small>[PAPER] — generated 2026-12-24 14:35 UTC</span></h1>
+<h1>trade journal <span class=small>[PAPER] — generated 2026-12-24 20:46 UTC</span></h1>
 <p class=small>Every trade this bot makes, explained: the opportunity, the
 strategy's logic, the AI judge's view, and the risk plan. Paper trading —
 nothing here is financial advice.
 <a href="index.html">← dashboard</a> ·
 <a href="blog.html">blog</a></p>
-<article id="36f8b5de"><h2>CLOSE KO — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-22 20:45 UTC · trade 36f8b5de</div><div class=body>**Trade Journal Entry: KO #36f8b5de**
+<article id="d0cc3252"><h2>CLOSE LLY — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-24 20:46 UTC · trade d0cc3252</div><div class=body>**Note: This is a PAPER trading log. No real capital was at risk.**
+
+**The Opportunity**
+On December 16, 2026, the deterministic mean-reversion strategy identified an entry signal for Eli Lilly (LLY) at a price of $1,325.41. The core trigger was an extreme oversold condition: the 2-day Relative Strength Index (RSI2) registered at 2.2, well below the strategy’s threshold of 10. Simultaneously, the stock remained in a structural uptrend, trading approximately 15% above its 200-day Simple Moving Average (SMA200), which sat at $1,145.72. The logic is classic mean reversion: when a high-quality asset experiences a sharp, short-term pullback that pushes momentum indicators to extremes, there is a statistical probability that the price will revert to its recent average. The 5-day SMA was at $1,356.22, slightly above the entry price, providing a short-term reference point for potential recovery.
+
+**The Strategy’s Logic**
+This setup trades the friction of panic selling against the gravity of long-term trend. The hypothesis is that an RSI2 below 5 in an uptrend is often an overreaction to noise rather than a fundamental break. However, the known failure mode is &quot;catching a falling knife.&quot; If the pullback is actually the start of a broader trend reversal, the price will not revert to the 5-day average but will instead break lower, triggering the stop loss. In high-volatility regimes, these dips can be deeper and more sustained than historical averages suggest, leading to higher drawdowns before a potential recovery.
+
+**The Judge’s View**
+The AI risk-review flagged significant headwinds. The broader market regime was tagged as &quot;down/high,&quot; indicating that the S&amp;P 500 was below its SMA200 and volatility was elevated. Historically, dip-buying is less effective in this environment. Furthermore, the review cited similar past trades for this strategy with a negative average return of -1.25%. The judge concluded that while the fundamental strength of LLY (supported by recent catalysts) and the extreme oversold nature of the dip prevented a full veto, the adverse market context required a reduction in exposure. The verdict was &quot;downsize&quot; with a scale factor of 0.3, resulting in a position size of only 2 shares. Confidence was low (0.45), reflecting the uncertainty of betting against a bearish tape.
+
+**The Risk Plan**
+With a position value of ~$2,650, the risk was tightly defined. The stop loss was placed at $1,257.11, representing a 5.15% risk per share. The trade was designed to be short-holding, with a hard cap of 7 days and an exit trigger if the price closed above the 5-day SMA or the stop was hit. The thesis was invalidated if the stock closed below the stop price, proving that the &quot;oversold&quot; state was actually the beginning of a new downtrend leg.
+
+**Outcome**
+The trade resulted in a &quot;win,&quot; exiting via `strategy_sell` at $1,349.81. The profit and loss (PnL) was +$48.79, or +1.84%. However, context is crucial: the benchmark (SPY) returned +6.68% over the same period. Consequently, the trade generated an alpha of -4.84%. While the absolute position was profitable, it significantly underperformed the market. This n=1 result highlights a key risk: even when the mean-reversion logic correctly predicts a bounce, the position may still lag behind a broader market rally, especially when sized down heavily due to regime-based caution. The trade validated the stop placement and entry logic in isolation but failed to provide excess returns relative to the benchmark in a high-volatility environment.</div></article><article id="36f8b5de"><h2>CLOSE KO — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-22 20:45 UTC · trade 36f8b5de</div><div class=body>**Trade Journal Entry: KO #36f8b5de**
 *Status: PAPER TRADING*
 
 This entry documents a mean-reversion long on Coca-Cola (KO), executed on 2026-12-17. Please note that all actions and results described herein are simulated paper trades with no real capital at risk.
