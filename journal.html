@@ -18,13 +18,33 @@ a{color:#2463eb;text-decoration:none}a:hover{text-decoration:underline}
 .buy{background:#d9f0e0}.close{background:#fdeec8}
 </style></head><body>
 <div class=wrap>
-<h1>trade journal <span class=small>[PAPER] — generated 2026-12-25 20:45 UTC</span></h1>
+<h1>trade journal <span class=small>[PAPER] — generated 2026-12-28 14:36 UTC</span></h1>
 <p class=small>Every trade this bot makes, explained: the opportunity, the
 strategy's logic, the AI judge's view, and the risk plan. Paper trading —
 nothing here is financial advice.
 <a href="index.html">← dashboard</a> ·
 <a href="blog.html">blog</a></p>
-<article id="d0cc3252"><h2>CLOSE LLY — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-24 20:46 UTC · trade d0cc3252</div><div class=body>**Note: This is a PAPER trading log. No real capital was at risk.**
+<article id="f0ea54dc"><h2>CLOSE LLY — ma_crossover <span class="badge close">close</span></h2><div class=meta>2026-12-28 14:35 UTC · trade f0ea54dc</div><div class=body>### The Opportunity: Adopting the Gap
+
+This trade was not initiated by the `ma_crossover` strategy’s standard signal engine. Instead, it resulted from a data reconciliation event on December 25, 2026. The system detected a live broker position for two shares of Eli Lilly (LLY) that had no corresponding record in the internal trading ledger. The position was entered on December 16, 2026, at an execution price of $1,325.065.
+
+When the bot identified this discrepancy, the deterministic logic for this session prioritized &quot;adoption&quot; over immediate liquidation. The system formally registered the existing broker holding as a managed position to ensure that all open risk was accounted for in the portfolio’s exposure metrics. The entry timestamp indicates the position had been held for approximately nine days prior to the adoption event. Notably, the `indicators` field is empty for this decision record. This is expected, as the `ma_crossover` signal generation did not trigger this specific event; rather, the event was a custodial correction. The absence of indicator values means we cannot analyze the moving average alignment at the time of the original fill, only at the time of the current close.
+
+### The Strategy’s Logic and Limitations
+
+The `ma_crossover` strategy typically relies on short-term and long-term moving average crossovers to identify momentum shifts. Its core thesis is that when price momentum shifts from negative to positive (a golden cross), it often precedes further upward movement. However, this trade highlights a critical operational failure mode: the divergence between the strategy’s signal engine and the broker’s execution state.
+
+When a position exists without a ledger record, the strategy cannot apply its intended entry logic, stop-loss calculations, or trailing stops based on the original signal context. Instead, the position is &quot;adopted,&quot; effectively placing it under passive management until it can be reconciled or closed. This breaks the standard risk-reward framework of a momentum cross. The strategy is designed to be proactive, capturing the initial move after a crossover. An adopted position is reactive, entering at an unknown point in the price action with no defined entry logic. Consequently, the &quot;strategy&quot; here was actually a risk-control protocol, not a directional bet.
+
+### The Judge’s View
+
+The `llm_review` field is null, indicating that the AI risk-review layer did not generate a specific commentary for this decision. This is consistent with the nature of the event: adoption of an existing position is a deterministic administrative action, not a discretionary trade requiring qualitative risk assessment. Without an LLM review, there was no secondary check on whether the untracked position represented a compliance error or a valid manual trade. The system simply accepted the broker data as the source of truth and proceeded to manage the inventory. This lack of oversight is a known vulnerability in hybrid automated systems where manual broker interventions can bypass the strategy’s internal controls.
+
+### The Risk Plan and Outcome
+
+Because the position was adopted rather than initiated by a signal, no explicit stop-loss or take-profit was defined in the `trade_plan` field. The `exit_reason` is recorded as `closed_order`, suggesting the position was terminated by a general cleanup or manual close command rather than a strategy-triggered exit.
+
+The trade closed on December 25, 2026, at $1,348.01, yielding a gross P&amp;L of $45.89 (1.73%). While this is a positive result, it significantly underperformed the benchmark, which returned 6.17% over the same period. The alpha was -4.44%. This outcome proves two things: first, the reconciliation process successfully brought an untracked asset under management; second, the lack of a defined exit strategy resulted in a suboptimal capture of the price move. The 1.73% gain does not validate the `ma_crossover` logic, as that logic was never applied to the entry. It only confirms that holding the position for nine days produced a modest gain. With n=1, this is not statistically significant. It serves as a warning that untracked positions degrade performance by missing the precise entry/exit windows that define the strategy’s edge. This is a paper trading record; no real capital was at risk.</div></article><article id="d0cc3252"><h2>CLOSE LLY — meanrev <span class="badge close">close</span></h2><div class=meta>2026-12-24 20:46 UTC · trade d0cc3252</div><div class=body>**Note: This is a PAPER trading log. No real capital was at risk.**
 
 **The Opportunity**
 On December 16, 2026, the deterministic mean-reversion strategy identified an entry signal for Eli Lilly (LLY) at a price of $1,325.41. The core trigger was an extreme oversold condition: the 2-day Relative Strength Index (RSI2) registered at 2.2, well below the strategy’s threshold of 10. Simultaneously, the stock remained in a structural uptrend, trading approximately 15% above its 200-day Simple Moving Average (SMA200), which sat at $1,145.72. The logic is classic mean reversion: when a high-quality asset experiences a sharp, short-term pullback that pushes momentum indicators to extremes, there is a statistical probability that the price will revert to its recent average. The 5-day SMA was at $1,356.22, slightly above the entry price, providing a short-term reference point for potential recovery.
