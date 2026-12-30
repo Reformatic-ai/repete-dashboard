@@ -18,13 +18,35 @@ a{color:#2463eb;text-decoration:none}a:hover{text-decoration:underline}
 .buy{background:#d9f0e0}.close{background:#fdeec8}
 </style></head><body>
 <div class=wrap>
-<h1>trade journal <span class=small>[PAPER] — generated 2026-12-30 14:35 UTC</span></h1>
+<h1>trade journal <span class=small>[PAPER] — generated 2026-12-30 20:46 UTC</span></h1>
 <p class=small>Every trade this bot makes, explained: the opportunity, the
 strategy's logic, the AI judge's view, and the risk plan. Paper trading —
 nothing here is financial advice.
 <a href="index.html">← dashboard</a> ·
 <a href="blog.html">blog</a></p>
-<article id="f0ea54dc"><h2>CLOSE LLY — ma_crossover <span class="badge close">close</span></h2><div class=meta>2026-12-28 14:35 UTC · trade f0ea54dc</div><div class=body>### The Opportunity: Adopting the Gap
+<article id="bf288d15"><h2>BUY META — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-30 20:45 UTC · trade bf288d15</div><div class=body>**PAPER TRADING LOG: META Mean Reversion Entry**
+
+**Trade ID:** bf288d15
+**Type:** Paper Trade (Simulated Execution)
+**Symbol:** META
+**Action:** Buy
+**Quantity:** 4 shares
+**Entry Price:** $703.465
+**Stop Loss:** $659.25
+
+### The Opportunity
+The deterministic mean-reversion strategy identified an extreme short-term oversold condition in Meta Platforms (META). The trigger was an RSI(2) value of 5.9, which breaches the strategy’s threshold of 10. This signal is filtered by the long-term trend structure; at the time of entry, META was trading at $703.47, significantly above its 200-day Simple Moving Average of $630.11. This configuration defines the setup as an &quot;oversold dip in an uptrend,&quot; where the assumption is that the short-term panic is excessive relative to the prevailing long-term direction. The 5-day SMA of $724.35 indicated a recent sharp pullback of approximately 3% from the local high, confirming the velocity of the decline that precipitated the low RSI reading.
+
+### Strategy Logic and Failure Modes
+Mean reversion strategies based on RSI(2) in uptrending assets operate on the statistical anomaly that prices rarely sustain extreme deviations from their mean without a subsequent corrective bounce. The logic posits that selling pressure eventually exhausts itself when it is decoupled from fundamental deterioration. However, this setup has well-documented failure modes. The primary risk is &quot;catching a knife,&quot; where a temporary dip becomes the start of a new, lower trend leg. In this specific instance, the risk is compounded by the current market regime, identified as &quot;down/mid&quot; with the SPY index below its own SMA. Historically, mean-reversion entries during broad market downtrends have a lower hit rate because the &quot;uptrend&quot; label for individual stocks can be fragile against macroeconomic headwinds. The strategy acknowledges that a dip in a broader downtrend may represent continuation rather than mean reversion.
+
+### Judge’s View and Sizing
+The AI risk-review flagged significant concerns regarding the current macro environment. Hawkish Federal Reserve minutes and renewed jitters around AI sector valuations created a bearish backdrop for tech heavyweights. The judge noted that 5 of the 7 most similar recent trades in this strategy bucket resulted in losses averaging -4.2%. Consequently, the review issued a &quot;downsize&quot; verdict with a scale factor of 0.3. This decision reduced the position size significantly to manage tail risk. The judge’s confidence was low (0.52), reflecting uncertainty about whether the extreme RSI value would overcome the broader market pressure. The decision was not a veto because the long-term trend above the SMA200 and the extreme nature of the RSI reading provided a non-zero probability of reversion, but the size reduction was the primary mechanism for risk control.
+
+### Risk Plan and Definition of Wrong
+The risk plan is strict and non-negotiable. The stop loss is placed at $659.25, which is volatility-scaled based on the ATR (Average True Range). This stop is set below normal daily noise to avoid being shaken out by minor fluctuations. The position size of 4 shares represents a small fraction of the total portfolio equity ($99,446), ensuring that even a full stop-out would result in a limited percentage loss to overall capital.
+
+What would prove this trade wrong? A sustained move below $659.25. If META breaks this level, the thesis that the dip is temporary is invalidated. The stop is set at entry and will not be widened. Additionally, if the broader market continues to fall, increasing correlation risk, the position may exit via the stop loss even if META is technically outperforming its peers. This is a paper trade, and the outcome will be monitored against these predefined parameters. One trade is n=1; this entry does not prove or disprove the strategy’s long-term efficacy, but it tests the robustness of the sizing logic under adverse macro conditions.</div></article><article id="f0ea54dc"><h2>CLOSE LLY — ma_crossover <span class="badge close">close</span></h2><div class=meta>2026-12-28 14:35 UTC · trade f0ea54dc</div><div class=body>### The Opportunity: Adopting the Gap
 
 This trade was not initiated by the `ma_crossover` strategy’s standard signal engine. Instead, it resulted from a data reconciliation event on December 25, 2026. The system detected a live broker position for two shares of Eli Lilly (LLY) that had no corresponding record in the internal trading ledger. The position was entered on December 16, 2026, at an execution price of $1,325.065.
 
