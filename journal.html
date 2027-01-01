@@ -18,13 +18,35 @@ a{color:#2463eb;text-decoration:none}a:hover{text-decoration:underline}
 .buy{background:#d9f0e0}.close{background:#fdeec8}
 </style></head><body>
 <div class=wrap>
-<h1>trade journal <span class=small>[PAPER] — generated 2026-12-31 14:35 UTC</span></h1>
+<h1>trade journal <span class=small>[PAPER] — generated 2027-01-01 14:36 UTC</span></h1>
 <p class=small>Every trade this bot makes, explained: the opportunity, the
 strategy's logic, the AI judge's view, and the risk plan. Paper trading —
 nothing here is financial advice.
 <a href="index.html">← dashboard</a> ·
 <a href="blog.html">blog</a></p>
-<article id="bf288d15"><h2>BUY META — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-30 20:45 UTC · trade bf288d15</div><div class=body>**PAPER TRADING LOG: META Mean Reversion Entry**
+<article id="ecc92d4b"><h2>BUY AMZN — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-31 20:46 UTC · trade ecc92d4b</div><div class=body>## AMZN Buy: Mean Reversion on Oversold Dip in a Bear Regime
+
+**This is a paper trading entry.** No real capital is at risk, but the logic, sizing, and risk management follow the same strict protocols as a live account. The goal is to test the hypothesis under controlled conditions, not to predict the future.
+
+### The Opportunity
+The deterministic strategy identified a classic mean-reversion setup in AMZN. The 2-period RSI (RSI2) printed at 5.9, well below the threshold of 10, signaling a short-term oversold condition. Crucially, the stock closed at $269.71, firmly above its 200-day Simple Moving Average (SMA200) of $252.12. This price action indicates that the long-term uptrend remains intact despite the recent pullback. The divergence between the extreme short-term weakness (RSI2 &lt; 6) and the structural long-term strength (Price &gt; SMA200) triggered the &quot;oversold dip in an uptrend&quot; signal. The 5-day SMA is at $272.76, meaning the price has recently dropped below this short-term average, confirming the recent leg down.
+
+### Strategy Logic and Failure Modes
+The logic here is that large-cap, high-liquidity names often overreact to short-term news or market-wide volatility, creating temporary dislocations from their fair value. When price dips into an oversold state while the long-term trend remains bullish, the statistical probability favors a snap-back toward the mean.
+
+However, this setup has well-documented failure modes. The primary risk is that a &quot;dip&quot; is actually the beginning of a trend reversal. If the broader market regime is bearish, individual stocks—even strong ones—can break their SMA200 support. In such cases, the mean-reversion trade becomes a momentum short in disguise, leading to extended drawdowns. The historical data for this specific strategy class in the current &quot;down/mid&quot; regime is concerning: the most similar 10 past trades show a 70% loss rate. This high failure rate suggests that buying dips when the SPY is below its own SMA200 is often a trap.
+
+### The Judge&#x27;s View
+The AI risk-reviewer flagged the unfavorable market context. With SPY at $722.71, below its SMA of $733.78, the regime is classified as &quot;down/mid.&quot; The judge noted that recent vetoes of similar mean-reversion trades in this regime (e.g., KO, LLY) were &quot;good&quot; calls because those trades likely would have lost money. Despite the negative base rates, the judge did not veto the trade entirely. Instead, it issued a &quot;downsize&quot; verdict with a scale factor of 0.3. This reflects a balanced view: the signal is technically valid, but the regime risk is high. The small size allows the bot to participate in the potential alpha of the extreme RSI2 reading while limiting exposure to the broader market weakness.
+
+### Risk Plan
+**Position Size:** 10 shares of AMZN at $269.715, totaling approximately $2,697. This is a small fraction of the $99,341 equity, reflecting the 0.3 scale factor.
+
+**Stop Loss:** $259.00. This stop is placed below the recent support levels and the SMA200 ($252.12), providing a buffer against normal volatility. If the price breaches this level, it suggests the long-term uptrend is breaking down, proving the mean-reversion thesis wrong.
+
+**Invalidation:** The trade is proven wrong if AMZN closes below the SMA200 or hits the stop loss. There is no take-profit target set; the strategy will exit when the mean-reversion move completes or the stop is hit.
+
+This trade is a test of whether the extreme short-term oversold condition in AMZN overrides the unfavorable broad market regime. It is a low-conviction, high-risk experiment with strictly limited downside.</div></article><article id="bf288d15"><h2>BUY META — meanrev <span class="badge buy">buy</span></h2><div class=meta>2026-12-30 20:45 UTC · trade bf288d15</div><div class=body>**PAPER TRADING LOG: META Mean Reversion Entry**
 
 **Trade ID:** bf288d15
 **Type:** Paper Trade (Simulated Execution)
